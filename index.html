@@ -216,7 +216,7 @@
       <h4 class="text-base font-bold">주문서가 복사되었습니다!</h4>
       <p class="text-xs text-[#7A6E65]">카카오톡 채널 또는 네이버 톡톡 채팅창에 붙여넣어 전송해 주세요.</p>
       <div class="rounded-2xl bg-[#F4F0E8] border-2 border-[#6B5744] px-4 py-3 text-xs sm:text-sm font-extrabold text-[#2E2722]">
-        ★ 참고사진은 채팅창에 직접 첨부해주세요! ★
+        ★ 참고사진·토퍼사진은 채팅창에 직접 첨부해주세요! ★
       </div>
       <button type="button" onclick="closeCopyGuideModal()" class="w-full py-3 rounded-2xl bg-[#6B5744] text-white text-sm font-bold">확인</button>
     </div>
@@ -384,7 +384,6 @@
       pigItemId: 'pig_s',
       flavor1: 'baek', flavor2: 'baek', flavor3: 'baek',
       boxType: 'window', setBojagiWrap: false, moneyCake: false, moneyBillsTier: '20to25',
-      topperPhotoName: '', topperPhotoDataUrl: '',
       digitCandles: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
       heartCandleQty: 0, lettering: '', itemRequest: '', deliveryMethod: '매장 직접 픽업', cart: []
     };
@@ -467,7 +466,7 @@
         const isTier2 = tierCount >= 2;
         const previewTitle = isMoney ? '보자기 반전케이크' : isTier2 ? '보자기 2단 케이크' : d.name;
         const previewDesc = isMoney
-          ? '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다.'
+          ? '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 토퍼 사진은 채팅창에 별도 첨부해 주세요.'
           : isTier2
             ? '2단 보자기 케이크입니다.'
             : d.desc;
@@ -541,8 +540,7 @@
       if (cfg.allowMoneyCake && appState.moneyCake) {
         const billEx = appState.moneyBillsTier === '25to40' ? 3000 : 0;
         total += 15000 + billEx;
-        lines.push(`보자기 반전케이크 (+15,000원, 토퍼 제거 시 용돈 상승, ${billEx ? '25~40장 +3,000원' : '20~25장 무료'})`);
-        if (appState.topperPhotoName) lines.push(`토퍼 사진: ${appState.topperPhotoName}`);
+        lines.push(`보자기 반전케이크 (+15,000원, 토퍼 제거 시 용돈 상승, ${billEx ? '25~40장 +3,000원' : '20~25장 무료'}, 토퍼 사진 채팅 별도첨부)`);
       }
       const c = getCandleSummary();
       if (c.totalQty > 0) { total += c.totalPrice; lines.push(`초: ${c.label}`); }
@@ -686,13 +684,11 @@
           <span class="text-xs font-bold text-[#6B5744]">+15,000원</span>
         </button>
         ${appState.moneyCake ? `
-          <div class="mt-2.5 space-y-2.5 pl-2">
+          <div class="mt-2.5 space-y-2 pl-2">
             <label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '20to25' ? 'checked' : ''} onchange="selectMoneyBillsTier('20to25')" /> 용돈작업 20장~25장 (무료)</label>
             <label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '25to40' ? 'checked' : ''} onchange="selectMoneyBillsTier('25to40')" /> 용돈작업 25장~40장 (+3,000원)</label>
-            <div class="pt-1">
-              <label class="block text-xs font-bold mb-1">토퍼 사진 등록</label>
-              <input type="file" accept="image/*" onchange="handleTopperPhotoChange(this)" class="text-xs" />
-              ${appState.topperPhotoDataUrl ? `<div class="mt-2 flex items-center gap-2"><img src="${appState.topperPhotoDataUrl}" class="w-12 h-12 rounded object-cover" /><span class="text-xs">${appState.topperPhotoName}</span><button type="button" onclick="clearTopperPhoto()" class="text-xs text-red-600 font-bold">삭제</button></div>` : ''}
+            <div class="p-3 rounded-xl bg-[#F9F7F3] border border-[#E6DFD3] text-[11px] text-[#6B5744] font-semibold">
+              토퍼 사진은 채팅창에 별도로 첨부해 주세요.
             </div>
           </div>` : ''}`;
     }
@@ -755,7 +751,7 @@
       }
 
       lines.push('');
-      lines.push('▶▶▶ 참고사진은 채팅창에 직접 첨부해주세요! ◀◀◀');
+      lines.push('▶▶▶ 참고사진·토퍼사진은 채팅창에 직접 첨부해주세요! ◀◀◀');
       document.getElementById('orderSheetBox').value = lines.join('\n');
     }
     function selectCategory(c) {
@@ -796,8 +792,6 @@
     function selectSetBojagiWrap(enabled) { appState.setBojagiWrap = Boolean(enabled); renderAll(); }
     function toggleMoneyCake() { if (!getActiveConfig().allowMoneyCake) return; appState.moneyCake = !appState.moneyCake; renderAll(); }
     function selectMoneyBillsTier(t) { appState.moneyBillsTier = t; renderAll(); }
-    function handleTopperPhotoChange(input) { const f = input.files && input.files[0]; if (!f) return; appState.topperPhotoName = f.name; const r = new FileReader(); r.onload = e => { appState.topperPhotoDataUrl = e.target.result || ''; renderStep3(); renderCurrentSummary(); }; r.readAsDataURL(f); }
-    function clearTopperPhoto() { appState.topperPhotoName = ''; appState.topperPhotoDataUrl = ''; renderStep3(); renderCurrentSummary(); }
     function adjustDigitCandle(d, delta) { appState.digitCandles[d] = Math.max(0, (appState.digitCandles[d] || 0) + delta); renderCandles(); renderCurrentSummary(); }
     function adjustHeartCandle(delta) { appState.heartCandleQty = Math.max(0, appState.heartCandleQty + delta); renderCandles(); renderCurrentSummary(); }
     function handleLetteringInput(v) { appState.lettering = v; renderCurrentSummary(); }
