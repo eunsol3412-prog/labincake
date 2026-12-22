@@ -238,7 +238,7 @@
   </div>
 
   <script>
-    const CACHE_VER = '20261222r';
+    const CACHE_VER = '20261223a';
     const MENU_PHOTO_DEFAULTS = {
       anggeum: {
         crescent: './anggeum-crescent.jpg.jpg',
@@ -323,7 +323,7 @@
         { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 240000, tierCount: 2 },
         { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 260000, tierCount: 2 }
       ]},
-      { id: 'flower', name: '보자기꽃케이크', sub: '베이직 동일가 · 앙금꽃 +5,000원', desc: '베이직과 동일한 기본 가격이며, STEP 03에서 앙금꽃 추가(+5,000원)를 선택할 수 있습니다.', notice: '1~4호 및 2단(1+3 / 2+4) 가능', sizes: [
+      { id: 'flower', name: '보자기꽃케이크', sub: '베이직 동일가 · 꽃 1단+5천/2단+1만', desc: '베이직과 동일한 기본 가격이며, STEP 03에서 앙금꽃 추가(1단 +5,000원 / 2단 +10,000원)를 선택할 수 있습니다.', notice: '1~4호 및 2단(1+3 / 2+4) 가능', sizes: [
         { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 80000, tierCount: 1 },
         { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 100000, tierCount: 1 },
         { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 120000, tierCount: 1 },
@@ -339,18 +339,18 @@
     ];
     const NUMBER_DESIGNS = [
       {
-        id: 'num1', name: '숫자 한자리', sub: '53,000원~', digits: 1, basePrice: 53000, sizeNum: 1,
-        desc: '한 자리 숫자케이크', notice: '백설기 기본(53,000) · 꿀 58,000 · 견과꿀/흑임자/단호박 55,000',
-        fixedFlavorPrices: { baek: 53000, honey: 58000, nut_honey: 55000, black_sesame: 55000, pumpkin: 55000 }
+        id: 'num1', name: '숫자 한자리', sub: '50,000원~', digits: 1, basePrice: 50000, sizeNum: 1,
+        desc: '한 자리 숫자케이크', notice: '백설기 기본(50,000) · 꿀 53,000 · 견과꿀/흑임자/단호박 55,000',
+        fixedFlavorPrices: { baek: 50000, honey: 53000, nut_honey: 55000, black_sesame: 55000, pumpkin: 55000 }
       },
       {
         id: 'num2', name: '숫자 두자리', sub: '100,000원~', digits: 2, basePrice: 100000, sizeNum: 2,
-        desc: '두 자리 숫자케이크', notice: '백설기 100,000 · 꿀 105,000 · 견과꿀/흑임자/단호박 110,000',
+        desc: '두 자리 숫자케이크', notice: '백설기 100,000 · 꿀 105,000 · 견과꿀/흑임자/단호박 110,000 · 투명상자 +5,000',
         fixedFlavorPrices: { baek: 100000, honey: 105000, nut_honey: 110000, black_sesame: 110000, pumpkin: 110000 }
       },
       {
         id: 'num3', name: '숫자 세자리', sub: '160,000원~', digits: 3, basePrice: 160000, sizeNum: 3,
-        desc: '세 자리 숫자케이크', notice: '백설기 기본(160,000) · 꿀 163,000 · 견과꿀/흑임자/단호박 165,000',
+        desc: '세 자리 숫자케이크', notice: '백설기 기본(160,000) · 꿀 163,000 · 견과꿀/흑임자/단호박 165,000 · 기본 투명상자 제공',
         fixedFlavorPrices: { baek: 160000, honey: 163000, nut_honey: 165000, black_sesame: 165000, pumpkin: 165000 }
       }
     ];
@@ -525,7 +525,9 @@
           lines.push(`설기 맛: ${f1.name}${ex ? ` (+${formatWon(ex)})` : ''}`);
         }
       }
-      const transparentFee = cfg.sizeNum >= 3 ? 5000 : 3000;
+      const transparentFee = (appState.category === 'number' && appState.numberDesignId === 'num2')
+        ? 5000
+        : (cfg.sizeNum >= 3 ? 5000 : 3000);
       const isMoneyActive = cfg.allowMoneyCake && appState.moneyCake;
       if (appState.category === 'set') {
         if (appState.setItemId === 'set3') {
@@ -540,15 +542,18 @@
         lines.push('상자: 투명상자 기본 제공');
       } else if (appState.category === 'pig') {
         lines.push('상자: 창문상자 기본 제공');
+      } else if (appState.category === 'number' && appState.numberDesignId === 'num3') {
+        lines.push('상자: 기본 투명상자 제공');
       } else if (isMoneyActive) {
         lines.push('상자: 기본 투명상자 제공');
       } else if (cfg.tierCount < 2 && appState.boxType === 'transparent') {
         total += transparentFee;
         lines.push(`투명상자 (+${formatWon(transparentFee)})`);
       }
+      const bojagiFlowerFee = cfg.tierCount >= 2 ? 10000 : 5000;
       if (appState.category === 'bojagi' && appState.bojagiFlowerAdd) {
-        total += 5000;
-        lines.push('앙금꽃 추가 (+5,000원)');
+        total += bojagiFlowerFee;
+        lines.push(`앙금꽃 추가 (+${formatWon(bojagiFlowerFee)})`);
       }
       if (isMoneyActive) {
         total += 15000;
@@ -559,7 +564,7 @@
       }
       const c = getCandleSummary();
       if (c.totalQty > 0) { total += c.totalPrice; lines.push(`초: ${c.label}`); }
-      return { cfg, total, lines, transparentFee };
+      return { cfg, total, lines, transparentFee, bojagiFlowerFee };
     }
     function renderTabs() {
       ['anggeum', 'bojagi', 'number', 'piece', 'set', 'pig'].forEach(cat => {
@@ -668,6 +673,8 @@
         boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">조각설기 케이크는 투명상자 기본 제공 (+0원)</div>`;
       } else if (appState.category === 'pig') {
         boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">창문상자 기본 제공 (+0원)</div>`;
+      } else if (appState.category === 'number' && appState.numberDesignId === 'num3') {
+        boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">숫자 세자리는 기본 투명상자 제공 (+0원)</div>`;
       } else if (isMoneyActive) {
         boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">반전케이크는 기본 투명상자 제공 (+0원)</div>`;
       } else if (res.cfg.tierCount >= 2) {
@@ -684,8 +691,8 @@
       if (isBojagi) {
         fMount.innerHTML = `
           <button type="button" onclick="toggleBojagiFlowerAdd()" class="btn-tap w-full p-3.5 rounded-2xl border-2 text-left flex justify-between ${appState.bojagiFlowerAdd ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}">
-            <div><div class="text-xs font-bold">앙금꽃 추가 (+5,000원)</div><div class="text-[11px] text-[#6B5744]">보자기꽃케이크 스타일 연출</div></div>
-            <span class="text-xs font-bold text-[#6B5744]">+5,000원</span>
+            <div><div class="text-xs font-bold">앙금꽃 추가 (+${formatWon(res.bojagiFlowerFee)})</div><div class="text-[11px] text-[#6B5744]">보자기꽃케이크 스타일 연출 (1단 +5,000원 / 2단 +10,000원)</div></div>
+            <span class="text-xs font-bold text-[#6B5744]">+${formatWon(res.bojagiFlowerFee)}</span>
           </button>`;
       }
       const mWrap = document.getElementById('moneyCakeOptionWrapper');
