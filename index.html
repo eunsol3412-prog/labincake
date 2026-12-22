@@ -118,6 +118,10 @@
             </div>
             <div id="boxOptionsMount" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           </div>
+          <div id="bojagiFlowerOptionWrapper" class="hidden pt-4 border-t border-[#EFE9DE] space-y-2">
+            <span class="block text-xs font-bold text-[#2E2722]">보자기꽃케이크 옵션</span>
+            <div id="bojagiFlowerCardMount"></div>
+          </div>
           <div id="moneyCakeOptionWrapper" class="pt-4 border-t border-[#EFE9DE] space-y-2">
             <span class="block text-xs font-bold text-[#2E2722]">반전용돈케이크 옵션</span>
             <div id="moneyCakeCardMount"></div>
@@ -244,7 +248,10 @@
       },
       bojagi: {
         basic: './bojagi-basic.jpg.jpg',
-        premium: './bojagi-tier2.jpg.jpg'
+        premium: './bojagi-premium.jpg.jpg',
+        flower: './bojagi-flower.jpg.jpg',
+        tier2: './bojagi-tier2.jpg.jpg',
+        money: './bojagi-money.jpg.jpg'
       },
       number: {
         num1: './number-cake.jpg.jpg',
@@ -307,7 +314,15 @@
         { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 200000, tierCount: 2 },
         { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 220000, tierCount: 2 }
       ]},
-      { id: 'premium', name: '프리미엄', sub: '고급 주름', desc: '프리미엄 보자기 케이크입니다.', notice: '1~4호 및 2단(1+3 / 2+4) 가능', sizes: [
+      { id: 'premium', name: '프리미엄', sub: '촘촘한 주름', desc: '주름이 촘촘한 프리미엄 보자기 케이크입니다.', notice: '1~4호 및 2단(1+3 / 2+4) 가능', sizes: [
+        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 90000, tierCount: 1 },
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 110000, tierCount: 1 },
+        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 130000, tierCount: 1 },
+        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 150000, tierCount: 1 },
+        { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 240000, tierCount: 2 },
+        { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 260000, tierCount: 2 }
+      ]},
+      { id: 'flower', name: '보자기꽃케이크', sub: '앙금꽃 스타일', desc: '보자기 위에 앙금꽃이 어우러지는 보자기꽃케이크입니다. 앙금꽃 추가 옵션(+5,000원)을 선택할 수 있습니다.', notice: '1~4호 및 2단(1+3 / 2+4) 가능', sizes: [
         { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 90000, tierCount: 1 },
         { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 110000, tierCount: 1 },
         { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 130000, tierCount: 1 },
@@ -362,7 +377,7 @@
 
     const appState = {
       category: 'anggeum', anggeumDesignId: 'crescent', anggeumSizeId: '1ho',
-      bojagiDesignId: 'basic', bojagiSizeId: '1ho',
+      bojagiDesignId: 'basic', bojagiSizeId: '1ho', bojagiFlowerAdd: false,
       numberDesignId: 'num1', numberDigitsText: '',
       pieceItemId: 'p27_1',
       setItemId: 'set3',
@@ -448,7 +463,15 @@
         const d = BOJAGI_DESIGNS.find(x => x.id === appState.bojagiDesignId) || BOJAGI_DESIGNS[0];
         const s = d.sizes.find(x => x.id === appState.bojagiSizeId) || d.sizes[0];
         const tierCount = s.tierCount || 1;
-        return { title: `보자기 ${d.name} · ${s.label}`, basePrice: s.price, sizeNum: s.sizeNum, tierCount, previewTitle: `보자기 ${d.name}`, previewDesc: d.desc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: false, pieceItem: null, allowMoneyCake: tierCount < 2 && s.sizeNum >= 2 };
+        const isMoney = appState.moneyCake && tierCount < 2 && s.sizeNum >= 2;
+        const isTier2 = tierCount >= 2;
+        const previewTitle = isMoney ? '보자기 반전케이크' : isTier2 ? '보자기 2단 케이크' : d.name;
+        const previewDesc = isMoney
+          ? '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다.'
+          : isTier2
+            ? '2단 보자기 케이크입니다.'
+            : d.desc;
+        return { title: `보자기 ${d.name} · ${s.label}`, basePrice: s.price, sizeNum: s.sizeNum, tierCount, previewTitle, previewDesc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: false, pieceItem: null, allowMoneyCake: tierCount < 2 && s.sizeNum >= 2 };
       }
       if (appState.category === 'number') {
         const d = NUMBER_DESIGNS.find(x => x.id === appState.numberDesignId) || NUMBER_DESIGNS[0];
@@ -511,10 +534,14 @@
         total += transparentFee;
         lines.push(`투명상자 (+${formatWon(transparentFee)})`);
       }
+      if (appState.category === 'bojagi' && appState.bojagiFlowerAdd) {
+        total += 5000;
+        lines.push('앙금꽃 추가 (+5,000원)');
+      }
       if (cfg.allowMoneyCake && appState.moneyCake) {
         const billEx = appState.moneyBillsTier === '25to40' ? 3000 : 0;
         total += 15000 + billEx;
-        lines.push(`반전케이크 (+15,000원, ${billEx ? '25~40장 +3,000원' : '20~25장 무료'})`);
+        lines.push(`보자기 반전케이크 (+15,000원, 토퍼 제거 시 용돈 상승, ${billEx ? '25~40장 +3,000원' : '20~25장 무료'})`);
         if (appState.topperPhotoName) lines.push(`토퍼 사진: ${appState.topperPhotoName}`);
       }
       const c = getCandleSummary();
@@ -529,7 +556,16 @@
     }
     function getCurrentMenuPhoto() {
       if (appState.category === 'anggeum') return MENU_PHOTO_DEFAULTS.anggeum[appState.anggeumDesignId] || '';
-      if (appState.category === 'bojagi') return MENU_PHOTO_DEFAULTS.bojagi[appState.bojagiDesignId] || '';
+      if (appState.category === 'bojagi') {
+        const cfg = getActiveConfig();
+        if (cfg.allowMoneyCake && appState.moneyCake) {
+          return MENU_PHOTO_DEFAULTS.bojagi.money || MENU_PHOTO_DEFAULTS.bojagi[appState.bojagiDesignId] || '';
+        }
+        if (cfg.tierCount >= 2) {
+          return MENU_PHOTO_DEFAULTS.bojagi.tier2 || MENU_PHOTO_DEFAULTS.bojagi[appState.bojagiDesignId] || '';
+        }
+        return MENU_PHOTO_DEFAULTS.bojagi[appState.bojagiDesignId] || '';
+      }
       if (appState.category === 'number') return MENU_PHOTO_DEFAULTS.number[appState.numberDesignId] || '';
       if (appState.category === 'piece') return MENU_PHOTO_DEFAULTS.piece[appState.pieceItemId] || '';
       if (appState.category === 'set') return MENU_PHOTO_DEFAULTS.set[appState.setItemId] || '';
@@ -624,6 +660,17 @@
           <button type="button" onclick="selectBoxType('window')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${appState.boxType === 'window' ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">창문상자 기본제공</div><div class="text-[11px] text-[#7A6E65]">+0원</div></button>
           <button type="button" onclick="selectBoxType('transparent')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${appState.boxType === 'transparent' ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">투명상자 변경</div><div class="text-[11px] text-[#6B5744]">+${formatWon(res.transparentFee)}</div></button>`;
       }
+      const fWrap = document.getElementById('bojagiFlowerOptionWrapper');
+      const fMount = document.getElementById('bojagiFlowerCardMount');
+      const isBojagi = appState.category === 'bojagi';
+      fWrap.classList.toggle('hidden', !isBojagi);
+      if (isBojagi) {
+        fMount.innerHTML = `
+          <button type="button" onclick="toggleBojagiFlowerAdd()" class="btn-tap w-full p-3.5 rounded-2xl border-2 text-left flex justify-between ${appState.bojagiFlowerAdd ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}">
+            <div><div class="text-xs font-bold">앙금꽃 추가 (+5,000원)</div><div class="text-[11px] text-[#6B5744]">보자기꽃케이크 스타일 연출</div></div>
+            <span class="text-xs font-bold text-[#6B5744]">+5,000원</span>
+          </button>`;
+      }
       const mWrap = document.getElementById('moneyCakeOptionWrapper');
       const mMount = document.getElementById('moneyCakeCardMount');
       const canMoney = appState.category === 'anggeum' || appState.category === 'bojagi';
@@ -635,7 +682,7 @@
       }
       mMount.innerHTML = `
         <button type="button" onclick="toggleMoneyCake()" class="btn-tap w-full p-3.5 rounded-2xl border-2 text-left flex justify-between ${appState.moneyCake ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}">
-          <div><div class="text-xs font-bold">반전케이크 변경 (+15,000원)</div><div class="text-[11px] text-[#6B5744]">용돈작업 + 기본토퍼 제공</div></div>
+          <div><div class="text-xs font-bold">보자기 반전케이크 변경 (+15,000원)</div><div class="text-[11px] text-[#6B5744]">토퍼를 빼면 용돈이 올라오는 반전(용돈) 구조 · 기본토퍼 제공</div></div>
           <span class="text-xs font-bold text-[#6B5744]">+15,000원</span>
         </button>
         ${appState.moneyCake ? `
@@ -715,6 +762,7 @@
       appState.category = c;
       appState.moneyCake = false;
       appState.setBojagiWrap = false;
+      if (c !== 'bojagi') appState.bojagiFlowerAdd = false;
       if (c === 'pig') appState.boxType = 'window';
       if (c === 'piece' && appState.flavor1 === 'nut_honey') appState.flavor1 = 'baek';
       if (c === 'set' && appState.setItemId === 'p9' && !['baek', 'honey'].includes(appState.flavor1)) appState.flavor1 = 'baek';
@@ -722,8 +770,16 @@
     }
     function selectAnggeumDesign(id) { appState.anggeumDesignId = id; const d = ANGGEUM_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.anggeumSizeId)) appState.anggeumSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
     function selectAnggeumSize(id) { appState.anggeumSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
-    function selectBojagiDesign(id) { appState.bojagiDesignId = id; const d = BOJAGI_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function selectBojagiDesign(id) {
+      appState.bojagiDesignId = id;
+      const d = BOJAGI_DESIGNS.find(x => x.id === id);
+      if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id;
+      if (id === 'flower') appState.bojagiFlowerAdd = true;
+      if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false;
+      renderAll();
+    }
     function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function toggleBojagiFlowerAdd() { appState.bojagiFlowerAdd = !appState.bojagiFlowerAdd; renderAll(); }
     function selectNumberDesign(id) { appState.numberDesignId = id; renderAll(); }
     function handleNumberDigitsInput(v) { appState.numberDigitsText = v; renderCurrentSummary(); }
     function selectPieceItem(id) { appState.pieceItemId = id; appState.moneyCake = false; renderAll(); }
