@@ -83,22 +83,6 @@
             </div>
           </div>
 
-          <div id="refPhotoUploadWrapper" class="space-y-2.5 pt-3 border-t border-[#EFE9DE]">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-[#2E2722]">원하시는 디자인 참고 사진 첨부 <span class="font-normal text-[#7A6E65]">(선택)</span></span>
-              <button type="button" id="clearRefPhotoBtn" onclick="clearCustomerRefPhoto()" class="hidden text-[11px] font-bold text-red-600">사진 삭제</button>
-            </div>
-            <input type="file" id="refPhotoInput" accept="image/*" onchange="handleCustomerRefPhotoChange(this)" class="block w-full text-xs text-[#7A6E65] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#6B5744] file:text-white hover:file:bg-[#584737] cursor-pointer" />
-            <div id="refPhotoPreviewBox" class="hidden flex items-center gap-3 p-3 rounded-2xl bg-[#F9F7F3] border border-[#E6DFD3]">
-              <img id="refPhotoPreviewImg" src="" alt="고객 참고 디자인 사진" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#DFD6C7]" />
-              <div class="min-w-0 flex-1 text-xs">
-                <div id="refPhotoPreviewName" class="font-bold text-[#2E2722] truncate"></div>
-                <div class="text-[11px] text-[#6B5744] mt-0.5">주문서 전송 시 채팅창에 이 사진도 함께 보내주세요.</div>
-              </div>
-            </div>
-            <p class="text-[11px] text-[#7A6E65]">주문하실 케이크의 색감·꽃 느낌 등 참고 사진이 있다면 올려주세요. 주문서에 파일명이 함께 표시됩니다.</p>
-          </div>
-
           <div id="sizeSectionWrapper" class="space-y-2.5 pt-2 border-t border-[#EFE9DE]">
             <label id="sizeSectionLabel" class="block text-xs font-bold text-[#2E2722]">호수(사이즈) 선택</label>
             <div id="sizeGridContainer" class="grid grid-cols-2 gap-2.5"></div>
@@ -185,13 +169,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input type="text" id="orderName" oninput="updateOrderSheetPreview()" placeholder="예약자 성함" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
             <input type="tel" id="orderPhone" oninput="updateOrderSheetPreview()" placeholder="연락처" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
-            <input type="date" id="orderDate" oninput="updateOrderSheetPreview()" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
+            <input type="date" id="orderDate" onchange="handleOrderDateChange()" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
             <select id="orderTime" onchange="updateOrderSheetPreview()" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm">
-              <option value="">픽업 시간 선택</option>
-              <option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option>
-              <option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option>
-              <option value="17:00">17:00</option><option value="18:00">18:00</option>
+              <option value="">픽업 시간 선택 (10분 단위)</option>
             </select>
+            <div class="sm:col-span-2 text-[11px] text-[#7A6E65] bg-[#F9F7F3] border border-[#E6DFD3] rounded-xl px-3 py-2 leading-relaxed">
+              평일 09:30~18:00 · 주말 09:00~17:00 (10분 단위) / 이외시간 채팅문의
+            </div>
             <div class="sm:col-span-2 grid grid-cols-2 gap-2">
               <button type="button" onclick="selectDeliveryMethod('매장 직접 픽업')" id="deliv-pickup" class="btn-tap py-2.5 px-3 rounded-xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">매장 직접 픽업</button>
               <button type="button" onclick="selectDeliveryMethod('퀵배송 별도문의')" id="deliv-quick" class="btn-tap py-2.5 px-3 rounded-xl border-2 border-[#E6DFD3] bg-white text-xs font-semibold text-[#7A6E65]">퀵배송 별도문의</button>
@@ -227,7 +211,7 @@
     <div class="bg-white rounded-[28px] max-w-md w-full p-6 text-center space-y-4" onclick="event.stopPropagation()">
       <h4 class="text-base font-bold">주문서가 복사되었습니다!</h4>
       <p class="text-xs text-[#7A6E65]">카카오톡 채널 또는 네이버 톡톡 채팅창에 붙여넣어 전송해 주세요.</p>
-      <p id="copyGuidePhotoHint" class="hidden text-xs font-semibold text-[#6B5744]">첨부하신 참고 디자인 사진도 채팅창에 함께 보내주세요.</p>
+      <p class="text-xs font-semibold text-[#6B5744]">주문서 전송 후 채팅창에서 참고 사진을 직접 첨부해 주세요.</p>
       <button type="button" onclick="closeCopyGuideModal()" class="w-full py-3 rounded-2xl bg-[#6B5744] text-white text-sm font-bold">확인</button>
     </div>
   </div>
@@ -381,11 +365,49 @@
       pigItemId: 'pig_s',
       flavor1: 'baek', flavor2: 'baek', flavor3: 'baek',
       boxType: 'window', setBojagiWrap: false, moneyCake: false, moneyBillsTier: '20to25',
-      customerRefPhotoName: '', customerRefPhotoDataUrl: '',
       topperPhotoName: '', topperPhotoDataUrl: '',
       digitCandles: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
       heartCandleQty: 0, lettering: '', itemRequest: '', deliveryMethod: '매장 직접 픽업', cart: []
     };
+
+    function getTimeRangeByDateStr(dateStr) {
+      if (!dateStr) return { start: 9 * 60, end: 18 * 60 };
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return { start: 9 * 60, end: 18 * 60 };
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const day = dt.getDay();
+      if (day === 0 || day === 6) return { start: 9 * 60, end: 17 * 60 };
+      return { start: 9 * 60 + 30, end: 18 * 60 };
+    }
+
+    function populateTimeOptions(preserveValue = true) {
+      const sel = document.getElementById('orderTime');
+      if (!sel) return;
+      const prev = preserveValue ? sel.value : '';
+      const dateStr = document.getElementById('orderDate')?.value || '';
+      const { start, end } = getTimeRangeByDateStr(dateStr);
+      const step = 10;
+      const options = ['<option value="">픽업 시간 선택 (10분 단위)</option>'];
+      const validValues = new Set();
+      for (let m = start; m <= end; m += step) {
+        const hh = String(Math.floor(m / 60)).padStart(2, '0');
+        const mm = String(m % 60).padStart(2, '0');
+        const label = `${hh}:${mm}`;
+        validValues.add(label);
+        options.push(`<option value="${label}">${label}</option>`);
+      }
+      options.push('<option value="이외시간 채팅문의">이외시간 채팅문의</option>');
+      validValues.add('이외시간 채팅문의');
+      sel.innerHTML = options.join('');
+      if (prev && validValues.has(prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function handleOrderDateChange() {
+      populateTimeOptions(true);
+      updateOrderSheetPreview();
+    }
 
     const formatWon = n => Number(n).toLocaleString('ko-KR') + '원';
     function getAvailableFlavors() {
@@ -493,9 +515,6 @@
       }
       const c = getCandleSummary();
       if (c.totalQty > 0) { total += c.totalPrice; lines.push(`초: ${c.label}`); }
-      if (appState.customerRefPhotoName) {
-        lines.push(`참고 디자인 사진: ${appState.customerRefPhotoName} (채팅으로 사진 함께 전송)`);
-      }
       return { cfg, total, lines, transparentFee };
     }
     function renderTabs() {
@@ -519,15 +538,6 @@
         return `<img src="${photo}" alt="${cfg.previewTitle} 사진" class="w-full h-full object-cover rounded-xl" />`;
       }
       return `<div class="w-24 h-24 rounded-full bg-[#F4F0E8] border border-[#C7B8A3] flex items-center justify-center text-xs font-bold text-[#6B5744] text-center px-2">${cfg.previewTitle}</div>`;
-    }
-    function renderRefPhotoUI() {
-      const hasPhoto = Boolean(appState.customerRefPhotoDataUrl);
-      document.getElementById('clearRefPhotoBtn').classList.toggle('hidden', !hasPhoto);
-      document.getElementById('refPhotoPreviewBox').classList.toggle('hidden', !hasPhoto);
-      if (hasPhoto) {
-        document.getElementById('refPhotoPreviewImg').src = appState.customerRefPhotoDataUrl;
-        document.getElementById('refPhotoPreviewName').textContent = appState.customerRefPhotoName;
-      }
     }
     function renderStep1() {
       const cfg = getActiveConfig();
@@ -563,7 +573,6 @@
         const curId = appState.setItemId;
         grid.innerHTML = SET_ITEMS.map(item => `<button type="button" onclick="selectSetItem('${item.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${item.id === curId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">${item.name}</div><div class="text-xs font-bold text-[#6B5744]">${formatWon(item.price)}</div></button>`).join('');
       }
-      renderRefPhotoUI();
       document.getElementById('illustrationSvgMount').innerHTML = renderPreviewGraphic(cfg);
       document.getElementById('previewTitle').textContent = cfg.previewTitle;
       document.getElementById('previewDesc').textContent = cfg.previewDesc;
@@ -660,7 +669,7 @@
       let sum = 0;
       mount.innerHTML = appState.cart.map((item, i) => {
         sum += item.unitPrice * item.qty;
-        return `<div class="p-3 rounded-2xl bg-[#F9F7F3] border text-xs space-y-1"><div class="flex justify-between font-bold"><span>${i + 1}. ${item.title}</span><button type="button" onclick="removeCartItem(${item.id})" class="text-red-600">삭제</button></div>${item.refPhotoName ? `<div class="text-[11px] text-[#6B5744]">참고 사진: ${item.refPhotoName}</div>` : ''}<div class="flex justify-between items-center pt-1"><div class="flex gap-1"><button type="button" onclick="changeCartQty(${item.id},-1)" class="w-6 h-6 bg-white border rounded">-</button><span class="px-1 font-bold">${item.qty}</span><button type="button" onclick="changeCartQty(${item.id},1)" class="w-6 h-6 bg-[#6B5744] text-white rounded">+</button></div><span class="font-bold text-[#6B5744]">${formatWon(item.unitPrice * item.qty)}</span></div></div>`;
+        return `<div class="p-3 rounded-2xl bg-[#F9F7F3] border text-xs space-y-1"><div class="flex justify-between font-bold"><span>${i + 1}. ${item.title}</span><button type="button" onclick="removeCartItem(${item.id})" class="text-red-600">삭제</button></div><div class="flex justify-between items-center pt-1"><div class="flex gap-1"><button type="button" onclick="changeCartQty(${item.id},-1)" class="w-6 h-6 bg-white border rounded">-</button><span class="px-1 font-bold">${item.qty}</span><button type="button" onclick="changeCartQty(${item.id},1)" class="w-6 h-6 bg-[#6B5744] text-white rounded">+</button></div><span class="font-bold text-[#6B5744]">${formatWon(item.unitPrice * item.qty)}</span></div></div>`;
       }).join('');
       document.getElementById('cartTotalPriceDisplay').textContent = formatWon(sum);
       document.getElementById('mobileStickyAmount').textContent = formatWon(sum);
@@ -678,6 +687,7 @@
       ];
       if (appState.lettering) lines.push(`• 레터링: ${appState.lettering}`);
       if (appState.itemRequest) lines.push(`• 요청사항: ${appState.itemRequest}`);
+      lines.push('• 참고 사진: 주문서 전송 후 채팅창에서 직접 첨부해 주세요.');
       document.getElementById('orderSheetBox').value = lines.join('\n');
     }
     function selectCategory(c) {
@@ -694,28 +704,6 @@
     function selectBojagiDesign(id) { appState.bojagiDesignId = id; const d = BOJAGI_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
     function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
     function selectNumberDesign(id) { appState.numberDesignId = id; renderAll(); }
-    function handleCustomerRefPhotoChange(input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      appState.customerRefPhotoName = f.name;
-      const r = new FileReader();
-      r.onload = e => {
-        appState.customerRefPhotoDataUrl = e.target.result || '';
-        renderRefPhotoUI();
-        renderCurrentSummary();
-        showToast('참고 디자인 사진이 첨부되었습니다.');
-      };
-      r.readAsDataURL(f);
-    }
-    function clearCustomerRefPhoto() {
-      appState.customerRefPhotoName = '';
-      appState.customerRefPhotoDataUrl = '';
-      const inp = document.getElementById('refPhotoInput');
-      if (inp) inp.value = '';
-      renderRefPhotoUI();
-      renderCurrentSummary();
-      showToast('첨부한 사진이 삭제되었습니다.');
-    }
     function handleNumberDigitsInput(v) { appState.numberDigitsText = v; renderCurrentSummary(); }
     function selectPieceItem(id) { appState.pieceItemId = id; appState.moneyCake = false; renderAll(); }
     function selectSetItem(id) {
@@ -738,7 +726,7 @@
     function handleLetteringInput(v) { appState.lettering = v; renderCurrentSummary(); }
     function handleItemRequestInput(v) { appState.itemRequest = v; renderCurrentSummary(); }
     function selectDeliveryMethod(m) { appState.deliveryMethod = m; updateOrderSheetPreview(); }
-    function addCurrentToCart() { const res = calculateCurrentSelection(); appState.cart.push({ id: Date.now() + Math.random(), title: res.cfg.title, unitPrice: res.total, qty: 1, refPhotoName: appState.customerRefPhotoName || '' }); renderCart(); updateOrderSheetPreview(); showToast('장바구니에 담겼습니다.'); }
+    function addCurrentToCart() { const res = calculateCurrentSelection(); appState.cart.push({ id: Date.now() + Math.random(), title: res.cfg.title, unitPrice: res.total, qty: 1 }); renderCart(); updateOrderSheetPreview(); showToast('장바구니에 담겼습니다.'); }
     function changeCartQty(id, d) { const it = appState.cart.find(x => x.id === id); if (it) it.qty = Math.max(1, it.qty + d); renderCart(); updateOrderSheetPreview(); }
     function removeCartItem(id) { appState.cart = appState.cart.filter(x => x.id !== id); renderCart(); updateOrderSheetPreview(); }
     function clearCart() { appState.cart = []; renderCart(); updateOrderSheetPreview(); }
@@ -746,7 +734,6 @@
       const b = document.getElementById('orderSheetBox');
       b.select();
       document.execCommand('copy');
-      document.getElementById('copyGuidePhotoHint').classList.toggle('hidden', !appState.customerRefPhotoName);
       document.getElementById('copyGuideModal').classList.remove('hidden');
     }
     function closeCopyGuideModal() { document.getElementById('copyGuideModal').classList.add('hidden'); }
@@ -763,8 +750,7 @@
     function scrollToCartPanel() { document.getElementById('cartAndOrderPanel').scrollIntoView({ behavior: 'smooth' }); }
     function showToast(m) { const t = document.getElementById('toastBanner'); document.getElementById('toastText').textContent = m; t.classList.remove('opacity-0'); setTimeout(() => t.classList.add('opacity-0'), 2000); }
     function renderAll() { renderTabs(); renderStep1(); renderStep2(); renderStep3(); renderCandles(); renderCurrentSummary(); renderCart(); updateOrderSheetPreview(); }
-    window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('DOMContentLoaded', () => { populateTimeOptions(false); renderAll(); });
   </script>
 </body>
 </html>
-
