@@ -238,7 +238,7 @@
   </div>
 
   <script>
-    const CACHE_VER = '20261222b';
+    const CACHE_VER = '20261222h';
     const MENU_PHOTO_DEFAULTS = {
       anggeum: {
         crescent: './anggeum-crescent.jpg.jpg',
@@ -249,8 +249,8 @@
       },
       bojagi: {
         basic: './bojagi-basic.jpg.jpg',
-        premium: './bojagi-premium.jpg.jpg',
-        flower: './bojagi-flower.jpg.jpg',
+        premium: './bojagi-premium.jpg',
+        flower: './bojagi-flower.jpg',
         tier2: './bojagi-tier2.jpg.jpg',
         money: './bojagi-money.jpg.jpg'
       },
@@ -323,13 +323,13 @@
         { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 240000, tierCount: 2 },
         { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 260000, tierCount: 2 }
       ]},
-      { id: 'flower', name: '보자기꽃케이크', sub: '앙금꽃 스타일', desc: '보자기 위에 앙금꽃이 어우러지는 보자기꽃케이크입니다. 앙금꽃 추가 옵션(+5,000원)을 선택할 수 있습니다.', notice: '1~4호 및 2단(1+3 / 2+4) 가능', sizes: [
-        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 90000, tierCount: 1 },
-        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 110000, tierCount: 1 },
-        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 130000, tierCount: 1 },
-        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 150000, tierCount: 1 },
-        { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 240000, tierCount: 2 },
-        { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 260000, tierCount: 2 }
+      { id: 'flower', name: '보자기꽃케이크', sub: '베이직 동일가 · 앙금꽃 +5,000원', desc: '베이직과 동일한 기본 가격이며, STEP 03에서 앙금꽃 추가(+5,000원)를 선택할 수 있습니다.', notice: '1~4호 및 2단(1+3 / 2+4) 가능', sizes: [
+        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 80000, tierCount: 1 },
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 100000, tierCount: 1 },
+        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 120000, tierCount: 1 },
+        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 140000, tierCount: 1 },
+        { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 200000, tierCount: 2 },
+        { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 220000, tierCount: 2 }
       ]},
       { id: 'money', name: '보자기반전케이크', sub: '용돈 반전 구조', desc: '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 토퍼 사진은 채팅창에 별도 첨부해 주세요.', notice: '2호 ~ 4호 제작 가능 (반전 +15,000원 자동 반영)', sizes: [
         { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 100000, tierCount: 1 },
@@ -578,11 +578,11 @@
     }
     function renderPreviewGraphic(cfg) {
       const photo = getCurrentMenuPhoto();
-      if (photo) {
-        const src = `${photo}?v=${CACHE_VER}`;
-        return `<img src="${src}" alt="${cfg.previewTitle} 사진" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center text-[10px] font-bold text-[#6B5744] text-center px-1\\'>사진 확인 필요<br><span class=\\'font-normal text-[#7A6E65] break-all\\'>${photo.replace('./','')}</span></div>'" />`;
+      if (!photo) {
+        return `<div class="w-24 h-24 rounded-full bg-[#F4F0E8] border border-[#C7B8A3] flex items-center justify-center text-xs font-bold text-[#6B5744] text-center px-2">${cfg.previewTitle}</div>`;
       }
-      return `<div class="w-24 h-24 rounded-full bg-[#F4F0E8] border border-[#C7B8A3] flex items-center justify-center text-xs font-bold text-[#6B5744] text-center px-2">${cfg.previewTitle}</div>`;
+      const src = `${photo}?v=${CACHE_VER}`;
+      return `<img src="${src}" alt="${cfg.previewTitle} 사진" class="w-full h-full object-cover rounded-xl" />`;
     }
     function renderStep1() {
       const cfg = getActiveConfig();
@@ -777,7 +777,6 @@
       appState.bojagiDesignId = id;
       const d = BOJAGI_DESIGNS.find(x => x.id === id);
       if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id;
-      if (id === 'flower') appState.bojagiFlowerAdd = true;
       if (id === 'money') {
         appState.moneyCake = true;
       } else if (!getActiveConfig().allowMoneyCake) {
