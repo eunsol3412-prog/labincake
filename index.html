@@ -185,7 +185,7 @@
               <button type="button" onclick="selectDeliveryMethod('퀵배송 별도문의')" id="deliv-quick" class="btn-tap py-2.5 px-3 rounded-xl border-2 border-[#E6DFD3] bg-white text-xs font-semibold text-[#7A6E65]">퀵배송 별도문의</button>
             </div>
           </div>
-          <textarea id="orderSheetBox" readonly rows="13" class="w-full p-4 rounded-2xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs resize-none"></textarea>
+          <textarea id="orderSheetBox" readonly rows="14" class="w-full p-4 rounded-2xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs resize-none"></textarea>
           <button type="button" onclick="copyOrderSheetAndGuide()" class="btn-tap w-full py-3.5 rounded-2xl bg-[#6B5744] text-white font-bold text-sm">주문서 복사하기</button>
         </section>
       </aside>
@@ -238,7 +238,7 @@
   </div>
 
   <script>
-    const CACHE_VER = '20261222p';
+    const CACHE_VER = '20261222r';
     const MENU_PHOTO_DEFAULTS = {
       anggeum: {
         crescent: './anggeum-crescent.jpg.jpg',
@@ -331,7 +331,7 @@
         { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 200000, tierCount: 2 },
         { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 220000, tierCount: 2 }
       ]},
-      { id: 'money', name: '보자기반전케이크', sub: '용돈 반전 구조', desc: '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 토퍼 사진은 채팅창에 별도 첨부해 주세요.', notice: '2호 ~ 4호 제작 가능 (반전 +15,000원 자동 반영)', sizes: [
+      { id: 'money', name: '보자기반전케이크', sub: '용돈 반전 · 직접픽업 권장', desc: '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 기본 투명상자 제공 · 반전케이크는 직접픽업을 권장합니다.', notice: '2호 ~ 4호 제작 가능 (반전 +15,000원 자동 반영 · 직접픽업 권장)', sizes: [
         { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 100000, tierCount: 1 },
         { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 120000, tierCount: 1 },
         { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 140000, tierCount: 1 }
@@ -389,10 +389,14 @@
       setItemId: 'set3',
       pigItemId: 'pig_s',
       flavor1: 'baek', flavor2: 'baek', flavor3: 'baek',
-      boxType: 'window', setBojagiWrap: false, moneyCake: false, moneyBillsTier: '20to25',
+      boxType: 'window', setBojagiWrap: false, moneyCake: false, moneyAmountNote: '',
       digitCandles: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
       heartCandleQty: 0, lettering: '', itemRequest: '', deliveryMethod: '매장 직접 픽업', cart: []
     };
+
+    function escapeAttr(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
 
     function getTimeRangeByDateStr(dateStr) {
       if (!dateStr) return { start: 9 * 60, end: 18 * 60 };
@@ -472,7 +476,7 @@
         const isTier2 = tierCount >= 2;
         const previewTitle = isMoney ? '보자기반전케이크' : isTier2 ? '보자기 2단 케이크' : d.name;
         const previewDesc = isMoney
-          ? '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 토퍼 사진은 채팅창에 별도 첨부해 주세요.'
+          ? '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 기본 투명상자 제공 · 반전케이크는 직접픽업을 권장합니다.'
           : isTier2
             ? '2단 보자기 케이크입니다.'
             : d.desc;
@@ -522,6 +526,7 @@
         }
       }
       const transparentFee = cfg.sizeNum >= 3 ? 5000 : 3000;
+      const isMoneyActive = cfg.allowMoneyCake && appState.moneyCake;
       if (appState.category === 'set') {
         if (appState.setItemId === 'set3') {
           lines.push('포장: 기본 상자 + 쇼핑백 + 보자기 포장 무료 제공');
@@ -535,6 +540,8 @@
         lines.push('상자: 투명상자 기본 제공');
       } else if (appState.category === 'pig') {
         lines.push('상자: 창문상자 기본 제공');
+      } else if (isMoneyActive) {
+        lines.push('상자: 기본 투명상자 제공');
       } else if (cfg.tierCount < 2 && appState.boxType === 'transparent') {
         total += transparentFee;
         lines.push(`투명상자 (+${formatWon(transparentFee)})`);
@@ -543,10 +550,12 @@
         total += 5000;
         lines.push('앙금꽃 추가 (+5,000원)');
       }
-      if (cfg.allowMoneyCake && appState.moneyCake) {
-        const billEx = appState.moneyBillsTier === '25to40' ? 3000 : 0;
-        total += 15000 + billEx;
-        lines.push(`보자기 반전케이크 (+15,000원, 토퍼 제거 시 용돈 상승, ${billEx ? '25~40장 +3,000원' : '20~25장 무료'}, 토퍼 사진 채팅 별도첨부)`);
+      if (isMoneyActive) {
+        total += 15000;
+        const noteText = appState.moneyAmountNote.trim()
+          ? appState.moneyAmountNote.trim()
+          : '용돈 금액 미입력';
+        lines.push(`보자기 반전케이크 (+15,000원, 용돈내역: ${noteText}, 반전케이크는 직접픽업을 권장합니다)`);
       }
       const c = getCandleSummary();
       if (c.totalQty > 0) { total += c.totalPrice; lines.push(`초: ${c.label}`); }
@@ -646,6 +655,7 @@
     function renderStep3() {
       const res = calculateCurrentSelection();
       const boxMount = document.getElementById('boxOptionsMount');
+      const isMoneyActive = res.cfg.allowMoneyCake && appState.moneyCake;
       if (appState.category === 'set') {
         if (appState.setItemId === 'set3') {
           boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">기본 상자 + 쇼핑백 + 보자기 포장 무료 제공 (+0원)</div>`;
@@ -658,6 +668,8 @@
         boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">조각설기 케이크는 투명상자 기본 제공 (+0원)</div>`;
       } else if (appState.category === 'pig') {
         boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">창문상자 기본 제공 (+0원)</div>`;
+      } else if (isMoneyActive) {
+        boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">반전케이크는 기본 투명상자 제공 (+0원)</div>`;
       } else if (res.cfg.tierCount >= 2) {
         boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">2·3단은 기본 투명상자 무료 제공</div>`;
       } else {
@@ -687,15 +699,15 @@
       }
       mMount.innerHTML = `
         <button type="button" onclick="toggleMoneyCake()" class="btn-tap w-full p-3.5 rounded-2xl border-2 text-left flex justify-between ${appState.moneyCake ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}">
-          <div><div class="text-xs font-bold">보자기 반전케이크 변경 (+15,000원)</div><div class="text-[11px] text-[#6B5744]">토퍼를 빼면 용돈이 올라오는 반전(용돈) 구조 · 기본토퍼 제공</div></div>
+          <div><div class="text-xs font-bold">보자기 반전케이크 변경 (+15,000원)</div><div class="text-[11px] text-[#6B5744]">기본 투명상자 제공 · 반전케이크는 직접픽업을 권장합니다.</div></div>
           <span class="text-xs font-bold text-[#6B5744]">+15,000원</span>
         </button>
         ${appState.moneyCake ? `
-          <div class="mt-2.5 space-y-2 pl-2">
-            <label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '20to25' ? 'checked' : ''} onchange="selectMoneyBillsTier('20to25')" /> 용돈작업 20장~25장 (무료)</label>
-            <label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '25to40' ? 'checked' : ''} onchange="selectMoneyBillsTier('25to40')" /> 용돈작업 25장~40장 (+3,000원)</label>
-            <div class="p-3 rounded-xl bg-[#F9F7F3] border border-[#E6DFD3] text-[11px] text-[#6B5744] font-semibold">
-              토퍼 사진은 채팅창에 별도로 첨부해 주세요.
+          <div class="mt-2.5 space-y-2.5 pl-2">
+            <label class="block text-xs font-bold text-[#2E2722]">용돈 금액 및 권종 기재</label>
+            <input type="text" value="${escapeAttr(appState.moneyAmountNote)}" oninput="handleMoneyAmountInput(this.value)" placeholder="예: 5만원 20장 총 100만원 / 5만원 10장, 1만원 10장 총 60만원" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs sm:text-sm" />
+            <div class="p-3 rounded-xl bg-[#F9F7F3] border border-[#E6DFD3] text-[11px] text-[#6B5744] font-semibold leading-relaxed">
+              기본 투명상자 제공 · 반전케이크는 직접픽업을 권장합니다. · 토퍼 사진은 채팅창에 별도로 첨부해 주세요.
             </div>
           </div>` : ''}`;
     }
@@ -738,6 +750,7 @@
         `• 수령: ${appState.deliveryMethod}`
       ];
 
+      let hasMoneyItem = false;
       if (appState.cart.length > 0) {
         let totalSum = 0;
         lines.push('• 주문 내역 (장바구니 합산):');
@@ -746,6 +759,10 @@
           totalSum += itemSum;
           lines.push(`  ${idx + 1}. ${item.title} × ${item.qty} (${formatWon(itemSum)})`);
           (item.lines || []).forEach(l => lines.push(`     - ${l}`));
+          if (item.moneyAmountNote) {
+            hasMoneyItem = true;
+            lines.push(`     - 용돈 금액: ${item.moneyAmountNote}`);
+          }
           if (item.lettering) lines.push(`     - 레터링: ${item.lettering}`);
           if (item.request) lines.push(`     - 요청사항: ${item.request}`);
         });
@@ -753,10 +770,17 @@
       } else {
         lines.push(`• 메뉴: ${res.cfg.title} (${formatWon(res.total)})`);
         res.lines.forEach(l => lines.push(`  - ${l}`));
+        if (res.cfg.allowMoneyCake && appState.moneyCake) {
+          hasMoneyItem = true;
+          lines.push(`• 용돈 금액: ${appState.moneyAmountNote.trim() || '(미입력)'}`);
+        }
         if (appState.lettering) lines.push(`• 레터링: ${appState.lettering}`);
         if (appState.itemRequest) lines.push(`• 요청사항: ${appState.itemRequest}`);
       }
 
+      if (hasMoneyItem) {
+        lines.push('※ 반전케이크는 직접픽업을 권장합니다.');
+      }
       lines.push('');
       lines.push('▶▶▶ 참고사진·토퍼사진은 채팅창에 직접 첨부해주세요! ◀◀◀');
       document.getElementById('orderSheetBox').value = lines.join('\n');
@@ -764,6 +788,7 @@
     function selectCategory(c) {
       appState.category = c;
       appState.moneyCake = false;
+      appState.moneyAmountNote = '';
       appState.setBojagiWrap = false;
       if (c !== 'bojagi') appState.bojagiFlowerAdd = false;
       if (c === 'pig') appState.boxType = 'window';
@@ -771,37 +796,45 @@
       if (c === 'set' && appState.setItemId === 'p9' && !['baek', 'honey'].includes(appState.flavor1)) appState.flavor1 = 'baek';
       renderAll();
     }
-    function selectAnggeumDesign(id) { appState.anggeumDesignId = id; const d = ANGGEUM_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.anggeumSizeId)) appState.anggeumSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
-    function selectAnggeumSize(id) { appState.anggeumSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function selectAnggeumDesign(id) { appState.anggeumDesignId = id; const d = ANGGEUM_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.anggeumSizeId)) appState.anggeumSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) { appState.moneyCake = false; appState.moneyAmountNote = ''; } renderAll(); }
+    function selectAnggeumSize(id) { appState.anggeumSizeId = id; if (!getActiveConfig().allowMoneyCake) { appState.moneyCake = false; appState.moneyAmountNote = ''; } renderAll(); }
     function selectBojagiDesign(id) {
       appState.bojagiDesignId = id;
       const d = BOJAGI_DESIGNS.find(x => x.id === id);
       if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id;
       if (id === 'money') {
         appState.moneyCake = true;
+        appState.boxType = 'transparent';
       } else if (!getActiveConfig().allowMoneyCake) {
         appState.moneyCake = false;
+        appState.moneyAmountNote = '';
       }
       renderAll();
     }
-    function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake && appState.bojagiDesignId !== 'money') appState.moneyCake = false; renderAll(); }
+    function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake && appState.bojagiDesignId !== 'money') { appState.moneyCake = false; appState.moneyAmountNote = ''; } renderAll(); }
     function toggleBojagiFlowerAdd() { appState.bojagiFlowerAdd = !appState.bojagiFlowerAdd; renderAll(); }
     function selectNumberDesign(id) { appState.numberDesignId = id; renderAll(); }
     function handleNumberDigitsInput(v) { appState.numberDigitsText = v; renderCurrentSummary(); }
-    function selectPieceItem(id) { appState.pieceItemId = id; appState.moneyCake = false; renderAll(); }
+    function selectPieceItem(id) { appState.pieceItemId = id; appState.moneyCake = false; appState.moneyAmountNote = ''; renderAll(); }
     function selectSetItem(id) {
       appState.setItemId = id;
       appState.moneyCake = false;
+      appState.moneyAmountNote = '';
       appState.setBojagiWrap = false;
       if (id === 'p9' && !['baek', 'honey'].includes(appState.flavor1)) appState.flavor1 = 'baek';
       renderAll();
     }
-    function selectPigItem(id) { appState.pigItemId = id; appState.moneyCake = false; appState.boxType = 'window'; renderAll(); }
+    function selectPigItem(id) { appState.pigItemId = id; appState.moneyCake = false; appState.moneyAmountNote = ''; appState.boxType = 'window'; renderAll(); }
     function selectFlavor(t, id) { if (t === 1) appState.flavor1 = id; if (t === 2) appState.flavor2 = id; if (t === 3) appState.flavor3 = id; renderAll(); }
     function selectBoxType(t) { appState.boxType = t; renderAll(); }
     function selectSetBojagiWrap(enabled) { appState.setBojagiWrap = Boolean(enabled); renderAll(); }
-    function toggleMoneyCake() { if (!getActiveConfig().allowMoneyCake && appState.bojagiDesignId !== 'money') return; appState.moneyCake = !appState.moneyCake; renderAll(); }
-    function selectMoneyBillsTier(t) { appState.moneyBillsTier = t; renderAll(); }
+    function toggleMoneyCake() {
+      if (!getActiveConfig().allowMoneyCake && appState.bojagiDesignId !== 'money') return;
+      appState.moneyCake = !appState.moneyCake;
+      if (appState.moneyCake) appState.boxType = 'transparent';
+      renderAll();
+    }
+    function handleMoneyAmountInput(v) { appState.moneyAmountNote = v; renderCurrentSummary(); }
     function adjustDigitCandle(d, delta) { appState.digitCandles[d] = Math.max(0, (appState.digitCandles[d] || 0) + delta); renderCandles(); renderCurrentSummary(); }
     function adjustHeartCandle(delta) { appState.heartCandleQty = Math.max(0, appState.heartCandleQty + delta); renderCandles(); renderCurrentSummary(); }
     function handleLetteringInput(v) { appState.lettering = v; renderCurrentSummary(); }
@@ -818,6 +851,7 @@
         unitPrice: res.total,
         qty: 1,
         lines: [...res.lines],
+        moneyAmountNote: res.cfg.allowMoneyCake && appState.moneyCake ? appState.moneyAmountNote.trim() : '',
         lettering: appState.lettering.trim(),
         request: appState.itemRequest.trim()
       });
