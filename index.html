@@ -1,664 +1,769 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>라빈케이크 LABINCAKE | 주문제작 떡케이크 예약</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<style>
-body {
-font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-background-color: #F9F7F3;
-color: #2E2722;
--webkit-tap-highlight-color: transparent;
-}
-.font-serif-kr { font-family: 'Noto Serif KR', serif; }
-.card-surface { background-color: #FFFFFF; border: 1px solid #E6DFD3; }
-.sand-surface { background-color: #F4F0E8; border: 1px solid #E6DFD3; }
-.btn-tap { transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
-.btn-tap:active { transform: scale(0.985); }
-.custom-scroll::-webkit-scrollbar { width: 6px; }
-.custom-scroll::-webkit-scrollbar-track { background: #F4F0E8; }
-.custom-scroll::-webkit-scrollbar-thumb { background: #CFC4B4; border-radius: 9999px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>라빈케이크 LABINCAKE | 주문제작 떡케이크 예약</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #F9F7F3;
+      color: #2E2722;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-serif-kr { font-family: 'Noto Serif KR', serif; }
+    .card-surface { background-color: #FFFFFF; border: 1px solid #E6DFD3; }
+    .sand-surface { background-color: #F4F0E8; border: 1px solid #E6DFD3; }
+    .btn-tap { transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+    .btn-tap:active { transform: scale(0.985); }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #F4F0E8; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #CFC4B4; border-radius: 9999px; }
+  </style>
 </head>
 <body class="min-h-screen pb-28 lg:pb-14">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 space-y-5">
-<header class="sand-surface rounded-[28px] px-5 py-8 sm:py-10 text-center shadow-sm relative overflow-hidden">
-<p class="text-xs sm:text-sm font-medium tracking-[0.28em] text-[#7A6E65] uppercase">LABINCAKE</p>
-<h1 class="font-serif-kr text-3xl sm:text-4xl font-medium text-[#2E2722] tracking-[0.05em] mt-2.5">라빈케이크</h1>
-<p class="text-xs sm:text-sm text-[#7A6E65] mt-3 font-normal">정성을 담아 빚어내는 수제 주문제작 떡케이크</p>
-<div class="mt-6 max-w-md mx-auto rounded-2xl bg-[#EAE3D7] border border-[#DFD6C7] px-4 py-3 text-xs sm:text-sm font-semibold text-[#2E2722] leading-relaxed">
-<div>100% 사전예약제 · 매장 직접 픽업</div>
-<div class="text-[#6B5744] font-medium mt-0.5">(퀵배송은 채팅 별도문의)</div>
-</div>
-<div class="mt-4 flex justify-center">
-<button type="button" onclick="openGuideModal()" class="btn-tap inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#6B5744] hover:bg-[#584737] text-white text-xs sm:text-sm font-semibold shadow-sm">
-<span>사이즈 · 주문 전 안내 · 환불 규정</span>
-</button>
-</div>
-</header>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 space-y-5">
+    <header class="sand-surface rounded-[28px] px-5 py-8 sm:py-10 text-center shadow-sm relative overflow-hidden">
+      <p class="text-xs sm:text-sm font-medium tracking-[0.28em] text-[#7A6E65] uppercase">LABINCAKE</p>
+      <h1 class="font-serif-kr text-3xl sm:text-4xl font-medium text-[#2E2722] tracking-[0.05em] mt-2.5">라빈케이크</h1>
+      <p class="text-xs sm:text-sm text-[#7A6E65] mt-3 font-normal">정성을 담아 빚어내는 수제 주문제작 떡케이크</p>
+      <div class="mt-6 max-w-md mx-auto rounded-2xl bg-[#EAE3D7] border border-[#DFD6C7] px-4 py-3 text-xs sm:text-sm font-semibold text-[#2E2722] leading-relaxed">
+        <div>100% 사전예약제 · 매장 직접 픽업</div>
+        <div class="text-[#6B5744] font-medium mt-0.5">(퀵배송은 채팅 별도문의)</div>
+      </div>
+      <div class="mt-4 flex justify-center">
+        <button type="button" onclick="openGuideModal()" class="btn-tap inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#6B5744] hover:bg-[#584737] text-white text-xs sm:text-sm font-semibold shadow-sm">
+          <span>사이즈 · 주문 전 안내 · 환불 규정</span>
+        </button>
+      </div>
+    </header>
 
-<section class="card-surface rounded-[28px] px-5 py-7 sm:px-8 sm:py-8 text-center shadow-sm">
-<p class="text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-[#7A6E65] uppercase">HOW TO ORDER</p>
-<h2 class="text-base sm:text-lg font-bold text-[#2E2722] mt-1">주문은 이렇게 해주세요!</h2>
-<div class="grid grid-cols-4 gap-2 sm:gap-6 max-w-lg mx-auto mt-6">
-<div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">1</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 01</span><span class="text-xs font-bold">메뉴 선택</span></div>
-<div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">2</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 02</span><span class="text-xs font-bold">장바구니 담기</span></div>
-<div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">3</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 03</span><span class="text-xs font-bold">주문서 확인</span></div>
-<div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">4</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 04</span><span class="text-xs font-bold">채팅 전송</span></div>
-</div>
-</section>
+    <section class="card-surface rounded-[28px] px-5 py-7 sm:px-8 sm:py-8 text-center shadow-sm">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-[#7A6E65] uppercase">HOW TO ORDER</p>
+      <h2 class="text-base sm:text-lg font-bold text-[#2E2722] mt-1">주문은 이렇게 해주세요!</h2>
+      <div class="grid grid-cols-4 gap-2 sm:gap-6 max-w-lg mx-auto mt-6">
+        <div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">1</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 01</span><span class="text-xs font-bold">메뉴 선택</span></div>
+        <div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">2</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 02</span><span class="text-xs font-bold">장바구니 담기</span></div>
+        <div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">3</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 03</span><span class="text-xs font-bold">주문서 확인</span></div>
+        <div class="flex flex-col items-center"><div class="w-12 h-12 rounded-full bg-[#F4F0E8] border border-[#E6DFD3] flex items-center justify-center text-[#6B5744] font-bold">4</div><span class="text-[10px] text-[#7A6E65] mt-2">STEP 04</span><span class="text-xs font-bold">채팅 전송</span></div>
+      </div>
+    </section>
 
-<main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-<div class="lg:col-span-7 space-y-5">
-<nav class="card-surface rounded-[24px] p-2.5 grid grid-cols-2 gap-2">
-<button type="button" onclick="selectCategory('anggeum')" id="tab-anggeum" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">앙금플라워 떡케이크</button>
-<button type="button" onclick="selectCategory('bojagi')" id="tab-bojagi" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">보자기 떡케이크</button>
-<button type="button" onclick="selectCategory('number')" id="tab-number" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">숫자케이크</button>
-<button type="button" onclick="selectCategory('piece')" id="tab-piece" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">조각설기케이크</button>
-<button type="button" onclick="selectCategory('set')" id="tab-set" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">상차림떡세트</button>
-<button type="button" onclick="selectCategory('pig')" id="tab-pig" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">돼지케이크 & 시루떡</button>
-</nav>
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <nav class="card-surface rounded-[24px] p-2.5 grid grid-cols-2 gap-2">
+          <button type="button" onclick="selectCategory('anggeum')" id="tab-anggeum" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">앙금플라워 떡케이크</button>
+          <button type="button" onclick="selectCategory('bojagi')" id="tab-bojagi" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">보자기 떡케이크</button>
+          <button type="button" onclick="selectCategory('number')" id="tab-number" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">숫자케이크</button>
+          <button type="button" onclick="selectCategory('piece')" id="tab-piece" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">조각설기케이크</button>
+          <button type="button" onclick="selectCategory('set')" id="tab-set" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">상차림떡세트</button>
+          <button type="button" onclick="selectCategory('pig')" id="tab-pig" class="btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold">돼지케이크 &amp; 시루떡</button>
+        </nav>
 
-<section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-5">
-<div>
-<span class="text-[11px] font-bold text-[#7A6E65] uppercase">STEP 01</span>
-<h3 id="step1Title" class="text-base sm:text-lg font-bold text-[#2E2722]">앙금플라워 디자인 및 호수 선택</h3>
-</div>
-<div id="designGridContainer" class="grid grid-cols-2 gap-2.5"></div>
-<div id="illustrationPreviewCard" class="sand-surface rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-<div onclick="openIllustrationLightbox()" class="relative w-32 h-32 rounded-2xl bg-white border border-[#E6DFD3] flex items-center justify-center p-2 shrink-0 cursor-pointer overflow-hidden">
-<div id="illustrationSvgMount" class="w-full h-full flex items-center justify-center"></div>
-</div>
-<div class="flex-1 text-center sm:text-left space-y-1">
-<h4 id="previewTitle" class="text-sm font-bold text-[#2E2722]">크레센트형</h4>
-<p id="previewDesc" class="text-xs text-[#7A6E65]"></p>
-<p id="previewNotice" class="text-[11px] font-semibold text-[#6B5744]"></p>
-<p class="text-[10px] text-[#7A6E65]">사진을 누르면 크게 볼 수 있습니다.</p>
-</div>
-</div>
+        <section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-5">
+          <div>
+            <span class="text-[11px] font-bold text-[#7A6E65] uppercase">STEP 01</span>
+            <h3 id="step1Title" class="text-base sm:text-lg font-bold text-[#2E2722]">앙금플라워 디자인 및 호수 선택</h3>
+          </div>
+          <div id="designGridContainer" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="illustrationPreviewCard" class="sand-surface rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+            <div onclick="openIllustrationLightbox()" class="relative w-32 h-32 rounded-2xl bg-white border border-[#E6DFD3] flex items-center justify-center p-2 shrink-0 cursor-pointer overflow-hidden">
+              <div id="illustrationSvgMount" class="w-full h-full flex items-center justify-center"></div>
+            </div>
+            <div class="flex-1 text-center sm:text-left space-y-1">
+              <h4 id="previewTitle" class="text-sm font-bold text-[#2E2722]">크레센트형</h4>
+              <p id="previewDesc" class="text-xs text-[#7A6E65]"></p>
+              <p id="previewNotice" class="text-[11px] font-semibold text-[#6B5744]"></p>
+              <p class="text-[10px] text-[#7A6E65]">사진을 누르면 크게 볼 수 있습니다.</p>
+            </div>
+          </div>
 
-<div id="refPhotoUploadWrapper" class="space-y-2.5 pt-3 border-t border-[#EFE9DE]">
-<div class="flex items-center justify-between gap-2">
-<span class="text-xs font-bold text-[#2E2722]">원하시는 디자인 참고 사진 첨부 <span class="font-normal text-[#7A6E65]">(선택)</span></span>
-<button type="button" id="clearRefPhotoBtn" onclick="clearCustomerRefPhoto()" class="hidden text-[11px] font-bold text-red-600">사진 삭제</button>
-</div>
-<input type="file" id="refPhotoInput" accept="image/*" onchange="handleCustomerRefPhotoChange(this)" class="block w-full text-xs text-[#7A6E65] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#6B5744] file:text-white hover:file:bg-[#584737] cursor-pointer" />
-<div id="refPhotoPreviewBox" class="hidden flex items-center gap-3 p-3 rounded-2xl bg-[#F9F7F3] border border-[#E6DFD3]">
-<img id="refPhotoPreviewImg" src="" alt="고객 참고 디자인 사진" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#DFD6C7]" />
-<div class="min-w-0 flex-1 text-xs">
-<div id="refPhotoPreviewName" class="font-bold text-[#2E2722] truncate"></div>
-<div class="text-[11px] text-[#6B5744] mt-0.5">주문서 전송 시 채팅창에 이 사진도 함께 보내주세요.</div>
-</div>
-</div>
-<p class="text-[11px] text-[#7A6E65]">주문하실 케이크의 색감·꽃 느낌 등 참고 사진이 있다면 올려주세요. 주문서에 파일명이 함께 표시됩니다.</p>
-</div>
+          <div id="refPhotoUploadWrapper" class="space-y-2.5 pt-3 border-t border-[#EFE9DE]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#2E2722]">원하시는 디자인 참고 사진 첨부 <span class="font-normal text-[#7A6E65]">(선택)</span></span>
+              <button type="button" id="clearRefPhotoBtn" onclick="clearCustomerRefPhoto()" class="hidden text-[11px] font-bold text-red-600">사진 삭제</button>
+            </div>
+            <input type="file" id="refPhotoInput" accept="image/*" onchange="handleCustomerRefPhotoChange(this)" class="block w-full text-xs text-[#7A6E65] file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#6B5744] file:text-white hover:file:bg-[#584737] cursor-pointer" />
+            <div id="refPhotoPreviewBox" class="hidden flex items-center gap-3 p-3 rounded-2xl bg-[#F9F7F3] border border-[#E6DFD3]">
+              <img id="refPhotoPreviewImg" src="" alt="고객 참고 디자인 사진" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#DFD6C7]" />
+              <div class="min-w-0 flex-1 text-xs">
+                <div id="refPhotoPreviewName" class="font-bold text-[#2E2722] truncate"></div>
+                <div class="text-[11px] text-[#6B5744] mt-0.5">주문서 전송 시 채팅창에 이 사진도 함께 보내주세요.</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#7A6E65]">주문하실 케이크의 색감·꽃 느낌 등 참고 사진이 있다면 올려주세요. 주문서에 파일명이 함께 표시됩니다.</p>
+          </div>
 
-<div id="sizeSectionWrapper" class="space-y-2.5 pt-2 border-t border-[#EFE9DE]">
-<label id="sizeSectionLabel" class="block text-xs font-bold text-[#2E2722]">호수(사이즈) 선택</label>
-<div id="sizeGridContainer" class="grid grid-cols-2 gap-2.5"></div>
-</div>
-<div id="numberDigitInputWrapper" class="hidden space-y-2 pt-3 border-t border-[#EFE9DE]">
-<label for="customNumberDigits" id="numberDigitInputLabel" class="block text-xs font-bold text-[#2E2722]">희망 숫자 입력</label>
-<input type="text" id="customNumberDigits" maxlength="3" oninput="handleNumberDigitsInput(this.value)" class="w-full px-4 py-3 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm font-semibold" />
-</div>
-</section>
+          <div id="sizeSectionWrapper" class="space-y-2.5 pt-2 border-t border-[#EFE9DE]">
+            <label id="sizeSectionLabel" class="block text-xs font-bold text-[#2E2722]">호수(사이즈) 선택</label>
+            <div id="sizeGridContainer" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+          <div id="numberDigitInputWrapper" class="hidden space-y-2 pt-3 border-t border-[#EFE9DE]">
+            <label for="customNumberDigits" id="numberDigitInputLabel" class="block text-xs font-bold text-[#2E2722]">희망 숫자 입력</label>
+            <input type="text" id="customNumberDigits" maxlength="3" oninput="handleNumberDigitsInput(this.value)" class="w-full px-4 py-3 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm font-semibold" />
+          </div>
+        </section>
 
-<section id="flavorStepSection" class="card-surface rounded-[24px] p-5 sm:p-6 space-y-4">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<div>
-<span class="text-[11px] font-bold text-[#7A6E65] uppercase">STEP 02</span>
-<h3 class="text-base sm:text-lg font-bold text-[#2E2722]">설기 맛 선택</h3>
-</div>
-<span id="multiTierFreeBadge" class="hidden px-3 py-1 rounded-full bg-[#F4F0E8] border border-[#DFD6C7] text-[#6B5744] text-xs font-bold">
-2·3단 혜택: 1가지 맛 변경 무료 (0원)
-</span>
-</div>
-<div id="flavorSelectorsMount" class="space-y-4"></div>
-</section>
+        <section id="flavorStepSection" class="card-surface rounded-[24px] p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-[#7A6E65] uppercase">STEP 02</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#2E2722]">설기 맛 선택</h3>
+            </div>
+            <span id="multiTierFreeBadge" class="hidden px-3 py-1 rounded-full bg-[#F4F0E8] border border-[#DFD6C7] text-[#6B5744] text-xs font-bold">
+              2·3단 혜택: 1가지 맛 변경 무료 (0원)
+            </span>
+          </div>
+          <div id="flavorSelectorsMount" class="space-y-4"></div>
+        </section>
 
-<section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-5">
-<div>
-<span class="text-[11px] font-bold text-[#7A6E65] uppercase">STEP 03</span>
-<h3 class="text-base sm:text-lg font-bold text-[#2E2722]">추가 옵션 및 포장 선택</h3>
-</div>
-<div class="space-y-2">
-<div class="flex flex-wrap items-center justify-between gap-1">
-<span class="text-xs font-bold text-[#2E2722]">상자 포장 선택</span>
-<span id="boxHeaderHint" class="text-[11px] text-[#7A6E65]"></span>
-</div>
-<div id="boxOptionsMount" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-</div>
-<div id="moneyCakeOptionWrapper" class="pt-4 border-t border-[#EFE9DE] space-y-2">
-<span class="block text-xs font-bold text-[#2E2722]">반전용돈케이크 옵션</span>
-<div id="moneyCakeCardMount"></div>
-</div>
-<div class="pt-4 border-t border-[#EFE9DE] space-y-3">
-<div class="flex items-center justify-between">
-<div>
-<span class="block text-xs sm:text-sm font-bold text-[#2E2722]">숫자초 · 하트초 선택 <span class="text-xs font-normal text-[#7A6E65]">(개당 +1,000원)</span></span>
-<span class="text-[11px] font-semibold text-[#6B5744]">기본 막대초 1개 무료 제공</span>
-</div>
-<span id="candleTotalSummaryBadge" class="px-2.5 py-1 rounded-full bg-[#F4F0E8] text-[11px] font-bold text-[#6B5744]">추가 0개 (+0원)</span>
-</div>
-<div id="digitCandleGridMount" class="grid grid-cols-5 gap-2"></div>
-<div id="heartCandleMount"></div>
-</div>
-<div class="pt-4 border-t border-[#EFE9DE] grid grid-cols-1 sm:grid-cols-2 gap-3">
-<input type="text" id="cakeLetteringInput" maxlength="35" oninput="handleLetteringInput(this.value)" placeholder="케이크판 레터링 문구" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs sm:text-sm" />
-<input type="text" id="itemRequestInput" maxlength="50" oninput="handleItemRequestInput(this.value)" placeholder="추가 요청사항" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs sm:text-sm" />
-</div>
-</section>
+        <section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-5">
+          <div>
+            <span class="text-[11px] font-bold text-[#7A6E65] uppercase">STEP 03</span>
+            <h3 class="text-base sm:text-lg font-bold text-[#2E2722]">추가 옵션 및 포장 선택</h3>
+          </div>
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="text-xs font-bold text-[#2E2722]">상자 포장 선택</span>
+              <span id="boxHeaderHint" class="text-[11px] text-[#7A6E65]"></span>
+            </div>
+            <div id="boxOptionsMount" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+          <div id="moneyCakeOptionWrapper" class="pt-4 border-t border-[#EFE9DE] space-y-2">
+            <span class="block text-xs font-bold text-[#2E2722]">반전용돈케이크 옵션</span>
+            <div id="moneyCakeCardMount"></div>
+          </div>
+          <div class="pt-4 border-t border-[#EFE9DE] space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="block text-xs sm:text-sm font-bold text-[#2E2722]">숫자초 · 하트초 선택 <span class="text-xs font-normal text-[#7A6E65]">(개당 +1,000원)</span></span>
+                <span class="text-[11px] font-semibold text-[#6B5744]">기본 막대초 1개 무료 제공</span>
+              </div>
+              <span id="candleTotalSummaryBadge" class="px-2.5 py-1 rounded-full bg-[#F4F0E8] text-[11px] font-bold text-[#6B5744]">추가 0개 (+0원)</span>
+            </div>
+            <div id="digitCandleGridMount" class="grid grid-cols-5 gap-2"></div>
+            <div id="heartCandleMount"></div>
+          </div>
+          <div class="pt-4 border-t border-[#EFE9DE] grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="cakeLetteringInput" maxlength="35" oninput="handleLetteringInput(this.value)" placeholder="케이크판 레터링 문구" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs sm:text-sm" />
+            <input type="text" id="itemRequestInput" maxlength="50" oninput="handleItemRequestInput(this.value)" placeholder="추가 요청사항" class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs sm:text-sm" />
+          </div>
+        </section>
 
-<section class="sand-surface rounded-[24px] p-5 sm:p-6 space-y-4">
-<div class="flex items-center justify-between gap-3">
-<div>
-<span class="text-xs text-[#7A6E65]">현재 선택 상품 예상 금액</span>
-<div id="currentItemPriceDisplay" class="text-2xl font-bold text-[#2E2722]">55,000원</div>
-</div>
-<button type="button" onclick="addCurrentToCart()" class="btn-tap px-6 py-3.5 rounded-2xl bg-[#6B5744] text-white font-bold text-sm">+ 장바구니 담기</button>
-</div>
-<div id="currentItemSummaryBox" class="bg-white rounded-2xl p-4 border border-[#E6DFD3] text-xs"></div>
-</section>
-</div>
+        <section class="sand-surface rounded-[24px] p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs text-[#7A6E65]">현재 선택 상품 예상 금액</span>
+              <div id="currentItemPriceDisplay" class="text-2xl font-bold text-[#2E2722]">55,000원</div>
+            </div>
+            <button type="button" onclick="addCurrentToCart()" class="btn-tap px-6 py-3.5 rounded-2xl bg-[#6B5744] text-white font-bold text-sm">+ 장바구니 담기</button>
+          </div>
+          <div id="currentItemSummaryBox" class="bg-white rounded-2xl p-4 border border-[#E6DFD3] text-xs"></div>
+        </section>
+      </div>
 
-<aside id="cartAndOrderPanel" class="lg:col-span-5 space-y-5 lg:sticky lg:top-6">
-<section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-4">
-<div class="flex items-center justify-between">
-<h3 class="text-base font-bold">장바구니 <span id="cartBadgeCount" class="ml-1 px-2 py-0.5 rounded-full bg-[#F4F0E8] text-[#6B5744] text-xs">0</span></h3>
-<button type="button" onclick="clearCart()" class="text-xs text-[#7A6E65] underline">전체 비우기</button>
-</div>
-<div id="cartListMount" class="space-y-2.5"></div>
-<div class="pt-3.5 border-t border-[#EFE9DE] flex items-center justify-between">
-<span class="text-xs font-semibold text-[#7A6E65]">총 예상 주문금액</span>
-<span id="cartTotalPriceDisplay" class="text-xl font-bold">0원</span>
-</div>
-</section>
+      <aside id="cartAndOrderPanel" class="lg:col-span-5 space-y-5 lg:sticky lg:top-6">
+        <section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold">장바구니 <span id="cartBadgeCount" class="ml-1 px-2 py-0.5 rounded-full bg-[#F4F0E8] text-[#6B5744] text-xs">0</span></h3>
+            <button type="button" onclick="clearCart()" class="text-xs text-[#7A6E65] underline">전체 비우기</button>
+          </div>
+          <div id="cartListMount" class="space-y-2.5"></div>
+          <div class="pt-3.5 border-t border-[#EFE9DE] flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#7A6E65]">총 예상 주문금액</span>
+            <span id="cartTotalPriceDisplay" class="text-xl font-bold">0원</span>
+          </div>
+        </section>
 
-<section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-4">
-<h3 class="text-base font-bold">예약 정보 입력 및 주문서 복사</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<input type="text" id="orderName" oninput="updateOrderSheetPreview()" placeholder="예약자 성함" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
-<input type="tel" id="orderPhone" oninput="updateOrderSheetPreview()" placeholder="연락처" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
-<input type="date" id="orderDate" oninput="updateOrderSheetPreview()" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
-<select id="orderTime" onchange="updateOrderSheetPreview()" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm">
-<option value="">픽업 시간 선택</option>
-<option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option>
-<option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option>
-<option value="17:00">17:00</option><option value="18:00">18:00</option>
-</select>
-<div class="sm:col-span-2 grid grid-cols-2 gap-2">
-<button type="button" onclick="selectDeliveryMethod('매장 직접 픽업')" id="deliv-pickup" class="btn-tap py-2.5 px-3 rounded-xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">매장 직접 픽업</button>
-<button type="button" onclick="selectDeliveryMethod('퀵배송 별도문의')" id="deliv-quick" class="btn-tap py-2.5 px-3 rounded-xl border-2 border-[#E6DFD3] bg-white text-xs font-semibold text-[#7A6E65]">퀵배송 별도문의</button>
-</div>
-</div>
-<textarea id="orderSheetBox" readonly rows="10" class="w-full p-4 rounded-2xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs resize-none"></textarea>
-<button type="button" onclick="copyOrderSheetAndGuide()" class="btn-tap w-full py-3.5 rounded-2xl bg-[#6B5744] text-white font-bold text-sm">주문서 복사하기</button>
-</section>
-</aside>
-</main>
-</div>
+        <section class="card-surface rounded-[24px] p-5 sm:p-6 space-y-4">
+          <h3 class="text-base font-bold">예약 정보 입력 및 주문서 복사</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="orderName" oninput="updateOrderSheetPreview()" placeholder="예약자 성함" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
+            <input type="tel" id="orderPhone" oninput="updateOrderSheetPreview()" placeholder="연락처" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
+            <input type="date" id="orderDate" oninput="updateOrderSheetPreview()" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm" />
+            <select id="orderTime" onchange="updateOrderSheetPreview()" class="px-3.5 py-2.5 rounded-xl border border-[#DFD6C7] bg-[#F9F7F3] text-sm">
+              <option value="">픽업 시간 선택</option>
+              <option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option>
+              <option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option>
+              <option value="17:00">17:00</option><option value="18:00">18:00</option>
+            </select>
+            <div class="sm:col-span-2 grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectDeliveryMethod('매장 직접 픽업')" id="deliv-pickup" class="btn-tap py-2.5 px-3 rounded-xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">매장 직접 픽업</button>
+              <button type="button" onclick="selectDeliveryMethod('퀵배송 별도문의')" id="deliv-quick" class="btn-tap py-2.5 px-3 rounded-xl border-2 border-[#E6DFD3] bg-white text-xs font-semibold text-[#7A6E65]">퀵배송 별도문의</button>
+            </div>
+          </div>
+          <textarea id="orderSheetBox" readonly rows="10" class="w-full p-4 rounded-2xl border border-[#DFD6C7] bg-[#F9F7F3] text-xs resize-none"></textarea>
+          <button type="button" onclick="copyOrderSheetAndGuide()" class="btn-tap w-full py-3.5 rounded-2xl bg-[#6B5744] text-white font-bold text-sm">주문서 복사하기</button>
+        </section>
+      </aside>
+    </main>
+  </div>
 
-<div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 border-t border-[#E6DFD3] px-4 py-3 flex items-center justify-between">
-<div><span class="block text-[11px] text-[#7A6E65]">예상 주문금액</span><span id="mobileStickyAmount" class="text-lg font-bold">0원</span></div>
-<button type="button" onclick="scrollToCartPanel()" class="btn-tap px-5 py-3 rounded-2xl bg-[#6B5744] text-white text-xs font-bold">장바구니 및 주문서 확인</button>
-</div>
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 border-t border-[#E6DFD3] px-4 py-3 flex items-center justify-between">
+    <div><span class="block text-[11px] text-[#7A6E65]">예상 주문금액</span><span id="mobileStickyAmount" class="text-lg font-bold">0원</span></div>
+    <button type="button" onclick="scrollToCartPanel()" class="btn-tap px-5 py-3 rounded-2xl bg-[#6B5744] text-white text-xs font-bold">장바구니 및 주문서 확인</button>
+  </div>
 
-<div id="toastBanner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all">
-<div class="px-5 py-3 rounded-2xl bg-[#2E2722] text-white text-xs font-medium"><span id="toastText"></span></div>
-</div>
+  <div id="toastBanner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all">
+    <div class="px-5 py-3 rounded-2xl bg-[#2E2722] text-white text-xs font-medium"><span id="toastText"></span></div>
+  </div>
 
-<div id="lightboxOverlay" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4" onclick="closeIllustrationLightbox()">
-<div class="bg-white rounded-[28px] max-w-md w-full p-6 space-y-4" onclick="event.stopPropagation()">
-<div id="lightboxSvgContainer" class="w-64 h-64 mx-auto flex items-center justify-center overflow-hidden rounded-2xl"></div>
-<div class="flex items-center justify-between">
-<div><h4 id="lightboxTitle" class="font-bold text-sm"></h4><p id="lightboxSub" class="text-xs text-[#7A6E65]"></p></div>
-<button type="button" onclick="closeIllustrationLightbox()" class="px-4 py-2 rounded-xl bg-[#6B5744] text-white text-xs font-bold">닫기</button>
-</div>
-</div>
-</div>
+  <div id="lightboxOverlay" class="fixed inset-0 z-50 hidden bg-black/65 flex items-center justify-center p-4" onclick="closeIllustrationLightbox()">
+    <div class="bg-white rounded-[28px] max-w-md w-full p-6 space-y-4" onclick="event.stopPropagation()">
+      <div id="lightboxSvgContainer" class="w-64 h-64 mx-auto flex items-center justify-center overflow-hidden rounded-2xl"></div>
+      <div class="flex items-center justify-between">
+        <div><h4 id="lightboxTitle" class="font-bold text-sm"></h4><p id="lightboxSub" class="text-xs text-[#7A6E65]"></p></div>
+        <button type="button" onclick="closeIllustrationLightbox()" class="px-4 py-2 rounded-xl bg-[#6B5744] text-white text-xs font-bold">닫기</button>
+      </div>
+    </div>
+  </div>
 
-<div id="copyGuideModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4" onclick="closeCopyGuideModal()">
-<div class="bg-white rounded-[28px] max-w-md w-full p-6 text-center space-y-4" onclick="event.stopPropagation()">
-<h4 class="text-base font-bold">주문서가 복사되었습니다!</h4>
-<p class="text-xs text-[#7A6E65]">카카오톡 채널 또는 네이버 톡톡 채팅창에 붙여넣어 전송해 주세요.</p>
-<p id="copyGuidePhotoHint" class="hidden text-xs font-semibold text-[#6B5744]">첨부하신 참고 디자인 사진도 채팅창에 함께 보내주세요.</p>
-<button type="button" onclick="closeCopyGuideModal()" class="w-full py-3 rounded-2xl bg-[#6B5744] text-white text-sm font-bold">확인</button>
-</div>
-</div>
+  <div id="copyGuideModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4" onclick="closeCopyGuideModal()">
+    <div class="bg-white rounded-[28px] max-w-md w-full p-6 text-center space-y-4" onclick="event.stopPropagation()">
+      <h4 class="text-base font-bold">주문서가 복사되었습니다!</h4>
+      <p class="text-xs text-[#7A6E65]">카카오톡 채널 또는 네이버 톡톡 채팅창에 붙여넣어 전송해 주세요.</p>
+      <p id="copyGuidePhotoHint" class="hidden text-xs font-semibold text-[#6B5744]">첨부하신 참고 디자인 사진도 채팅창에 함께 보내주세요.</p>
+      <button type="button" onclick="closeCopyGuideModal()" class="w-full py-3 rounded-2xl bg-[#6B5744] text-white text-sm font-bold">확인</button>
+    </div>
+  </div>
 
-<div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-3" onclick="closeGuideModal()">
-<div class="bg-white rounded-[28px] max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-<div class="px-6 py-4 border-b bg-[#F9F7F3] flex items-center justify-between">
-<h3 class="font-bold text-sm sm:text-base">사이즈 · 주문 전 안내 · 환불 규정</h3>
-<button type="button" onclick="closeGuideModal()" class="font-bold px-2">✕</button>
-</div>
-<div class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-5 text-xs leading-relaxed">
-<!-- 케이크별 사이즈 안내 -->
-<div class="sand-surface rounded-2xl p-4 space-y-3">
-<div class="inline-block px-3 py-1 rounded-full bg-[#6B5744] text-white font-bold text-xs">케이크별 사이즈 안내</div>
-<div class="space-y-1.5">
-<div class="font-bold text-[#2E2722]">[1단 떡케이크]</div>
-<div>• 미니: 지름 12cm</div>
-<div>• 1호: 지름 15cm (3~4인)</div>
-<div>• 2호: 지름 18cm (5~6인)</div>
-<div>• 3호: 지름 21cm (7~8인)</div>
-<div>• 4호: 지름 24cm (9~10인)</div>
-<div class="text-[#6B5744]">• 높이: 7cm</div>
-</div>
-<div class="space-y-1.5 pt-2 border-t border-[#E6DFD3]">
-<div class="font-bold text-[#2E2722]">[2단 떡케이크]</div>
-<div>• 1호(15cm) + 3호(21cm) : 10~12인</div>
-<div>• 2호(18cm) + 4호(24cm) : 14~16인</div>
-</div>
-<div class="space-y-1.5 pt-2 border-t border-[#E6DFD3]">
-<div class="font-bold text-[#2E2722]">[3단 떡케이크]</div>
-<div>• 미니(12cm) + 1호(15cm) + 3호(21cm) : 12~14인</div>
-<div>• 미니(12cm) + 2호(18cm) + 4호(24cm) : 16~18인</div>
-</div>
-<div class="mt-2 p-3 rounded-xl bg-white border border-[#E6DFD3] text-[11px] text-[#5C4E42] space-y-1">
-<div>* 표기된 사이즈는 떡을 찌는 틀의 사이즈로, 찌고 나면 지름과 높이가 1~2cm 정도 줄어듭니다.</div>
-<div>* 실제 케이크 사이즈가 작아 보일 수 있지만, 떡은 포만감이 높은 식품으로 안내드린 인원 호수를 추천드립니다.</div>
-</div>
-</div>
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-3" onclick="closeGuideModal()">
+    <div class="bg-white rounded-[28px] max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-6 py-4 border-b bg-[#F9F7F3] flex items-center justify-between">
+        <h3 class="font-bold text-sm sm:text-base">사이즈 · 주문 전 안내 · 환불 규정</h3>
+        <button type="button" onclick="closeGuideModal()" class="font-bold px-2">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4">
+        <img src="./images/size-1.png" alt="1단 떡케이크 사이즈 안내" class="w-full rounded-2xl border border-[#E6DFD3]" />
+        <img src="./images/size-23.png" alt="2단 3단 떡케이크 사이즈 안내" class="w-full rounded-2xl border border-[#E6DFD3]" />
+        <img src="./images/guide-notice.jpg" alt="케이크 주문 전 안내 필독 사항" class="w-full rounded-2xl border border-[#E6DFD3]" />
+        <img src="./images/guide-refund.jpg" alt="케이크 환불 규정 안내" class="w-full rounded-2xl border border-[#E6DFD3]" />
+      </div>
+    </div>
+  </div>
 
-<!-- 주문 전 안내 / 필독 사항 -->
-<div class="sand-surface rounded-2xl p-4 space-y-2.5">
-<div class="inline-block px-3 py-1 rounded-full bg-[#6B5744] text-white font-bold text-xs">케이크 주문 전 안내 / 필독 사항</div>
-<div class="space-y-2 text-[#2E2722]">
-<div>■ 매주 월요일은 정기휴무입니다 :)<br/><span class="text-[11px] text-[#7A6E65]">* 임시 휴무는 네이버/인스타/카카오채널에 공지드리고 있습니다.</span></div>
-<div>■ 모든 떡류 제품은 <strong>당일 제조&섭취를 원칙</strong>으로 합니다.<br/>드시는 행사 당일로 예약해 주세요! (전날 픽업 불가능X)</div>
-<div>■ 부탁드립니다. <strong>픽업 시간을 꼭! 지켜주세요.</strong><br/>다른 고객님들과 매장에 피해가 생기지 않도록 오실 수 있는 시간으로 예약 부탁드립니다.</div>
-<div>■ 수작업 특성상 꽃 모양, 색감, 위치가 사진과 100% 똑같을 수 없어 이에 민감하신 분들은 신중히 고민 후 예약 부탁드립니다. 최대한 예쁘게 제작 도와드리고 있습니다♡</div>
-<div>■ <strong>식품 알레르기</strong>가 있으신 분들은 (유제품, 견과류 등) 사전에 꼭! 말씀 부탁드립니다.</div>
-</div>
-</div>
+  <script>
+    const MENU_PHOTO_DEFAULTS = {
+      anggeum: {
+        crescent: './images/anggeum-crescent.jpg.jpg',
+        wreath: './images/anggeum-wreath.jpg.jpg',
+        blossom: './images/anggeum-blossom.jpg.jpg',
+        tier2: './images/anggeum-tier2.jpg.jpg',
+        tier3: './images/anggeum-tier3.jpg.jpg'
+      },
+      bojagi: {
+        basic: './images/bojagi-basic.jpg.jpg',
+        premium: './images/bojagi-tier2.jpg.jpg'
+      },
+      number: {
+        num1: './images/number-cake.jpg.jpg',
+        num2: './images/number-cake.jpg.jpg',
+        num3: './images/number-cake.jpg.jpg'
+      },
+      piece: {
+        p27_1: './images/piece-cake.jpg.jpg',
+        p32_1: './images/piece-cake.jpg.jpg',
+        p32_2: './images/piece-cake.jpg.jpg',
+        p64_2: './images/piece-cake.jpg.jpg'
+      },
+      set: {
+        set3: './images/set-3.jpg.jpg',
+        p9: './images/set-p9.jpg.jpg',
+        susu: './images/set-susu.jpg.jpg',
+        injeolmi: './images/set-injeolmi.jpg.jpg',
+        songpyeon: './images/set-songpyeon.jpg.jpg'
+      },
+      pig: {
+        pig_s: './images/pig-cake.jpg.jpg',
+        pig_l: './images/pig-cake.jpg.jpg',
+        siru_18: './images/siru.jpg.jpg',
+        siru_24: './images/siru.jpg.jpg'
+      }
+    };
 
-<!-- 환불 규정 안내 -->
-<div class="sand-surface rounded-2xl p-4 space-y-2.5">
-<div class="inline-block px-3 py-1 rounded-full bg-[#6B5744] text-white font-bold text-xs">케이크 환불 규정 안내</div>
-<div class="font-bold text-[#2E2722]">■ 픽업 날짜 기준 ■</div>
-<div class="p-3 rounded-xl bg-white border border-[#E6DFD3] space-y-1 font-semibold text-[#2E2722]">
-<div>• 7일 전 취소 : 100% 환불</div>
-<div>• 6 ~ 3일 전 취소 : 50% 환불</div>
-<div class="text-red-600">• 2일 ~ 당일 취소 : 환불 불가 X</div>
-</div>
-<div class="text-[11px] text-[#5C4E42]">
-* 예약 확정 이후 모든 재료, 포장 용품들을 미리 준비&구매하고 있으며, 주문 제작 상품 특성상 재판매 진행이 어렵기 때문에 환불 규정이 존재합니다. 꼭! 신중하게 고민 후 결정해 주세요 :)
-</div>
-</div>
-</div>
-</div>
-</div>
+    const ANGGEUM_DESIGNS = [
+      { id: 'crescent', name: '크레센트형', sub: '반달 꽃 배치', desc: '크레센트형 - 케이크 위에 앙금꽃이 반달 모양으로 배치되는 시그니처 디자인입니다.', notice: '1호 ~ 4호 제작 가능', tierCount: 1, sizes: [
+        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 55000 },
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 75000 },
+        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 95000 },
+        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 115000 }
+      ]},
+      { id: 'wreath', name: '리스형', sub: '둥근 화관', desc: '케이크 가장자리를 따라 둥글게 꽃이 둘러진 디자인입니다.', notice: '1호 ~ 4호 제작 가능', tierCount: 1, sizes: [
+        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 60000 },
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 80000 },
+        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 100000 },
+        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 120000 }
+      ]},
+      { id: 'blossom', name: '블라썸', sub: '1·2호 전용', desc: '윗면을 가득 채운 꽃다발 스타일입니다.', notice: '1호·2호 전용', tierCount: 1, sizes: [
+        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 70000 },
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 90000 }
+      ]},
+      { id: 'tier2', name: '2단 케이크', sub: '1+3 / 2+4', desc: '2단 앙금플라워 케이크입니다.', notice: '1가지 맛 변경 무료', tierCount: 2, sizes: [
+        { id: 't2_13', label: '1호+3호(10-12인)', sizeNum: 3, price: 160000 },
+        { id: 't2_24', label: '2호+4호(14-16인)', sizeNum: 4, price: 190000 }
+      ]},
+      { id: 'tier3', name: '3단 케이크', sub: '미니+1+3 / 미니+2+4', desc: '3단 앙금플라워 케이크입니다.', notice: '1가지 맛 변경 무료', tierCount: 3, sizes: [
+        { id: 't3_m13', label: '미니+1호+3호', sizeNum: 3, price: 200000 },
+        { id: 't3_m24', label: '미니+2호+4호', sizeNum: 4, price: 220000 }
+      ]}
+    ];
+    const BOJAGI_DESIGNS = [
+      { id: 'basic', name: '베이직', sub: '정갈한 보자기', desc: '기본 보자기 케이크입니다.', notice: '1~4호 및 2단(1호+3호) 가능', sizes: [
+        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 80000, tierCount: 1 },
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 100000, tierCount: 1 },
+        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 120000, tierCount: 1 },
+        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 140000, tierCount: 1 },
+        { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 200000, tierCount: 2 }
+      ]},
+      { id: 'premium', name: '프리미엄', sub: '고급 주름', desc: '프리미엄 보자기 케이크입니다.', notice: '1~4호 및 2단(1호+3호) 가능', sizes: [
+        { id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 90000, tierCount: 1 },
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 110000, tierCount: 1 },
+        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 130000, tierCount: 1 },
+        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 150000, tierCount: 1 },
+        { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 220000, tierCount: 2 }
+      ]}
+    ];
+    const NUMBER_DESIGNS = [
+      {
+        id: 'num1', name: '숫자 한자리', sub: '50,000원~', digits: 1, basePrice: 50000, sizeNum: 1,
+        desc: '한 자리 숫자케이크', notice: '백설기 기본(50,000) · 꿀 58,000 · 견과꿀/흑임자/단호박 55,000',
+        fixedFlavorPrices: { baek: 50000, honey: 58000, nut_honey: 55000, black_sesame: 55000, pumpkin: 55000 }
+      },
+      {
+        id: 'num2', name: '숫자 두자리', sub: '100,000원~', digits: 2, basePrice: 100000, sizeNum: 2,
+        desc: '두 자리 숫자케이크', notice: '백설기 100,000 · 꿀 105,000 · 견과꿀/흑임자/단호박 110,000',
+        fixedFlavorPrices: { baek: 100000, honey: 105000, nut_honey: 110000, black_sesame: 110000, pumpkin: 110000 }
+      },
+      {
+        id: 'num3', name: '숫자 세자리', sub: '160,000원~', digits: 3, basePrice: 160000, sizeNum: 3,
+        desc: '세 자리 숫자케이크', notice: '백설기 기본(160,000) · 꿀 163,000 · 견과꿀/흑임자/단호박 165,000',
+        fixedFlavorPrices: { baek: 160000, honey: 163000, nut_honey: 165000, black_sesame: 165000, pumpkin: 165000 }
+      }
+    ];
+    const PIECE_ITEMS = [
+      { id: 'p27_1', name: '조각설기 27개 + 1호', price: 160000, sizeNum: 1, allowFlavor: true, desc: '답례 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 10000, black_sesame: 20000, pumpkin: 20000 } },
+      { id: 'p32_1', name: '조각설기 32개 + 1호', price: 175000, sizeNum: 1, allowFlavor: true, desc: '답례 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 10000, black_sesame: 20000, pumpkin: 20000 } },
+      { id: 'p32_2', name: '조각설기 32개 + 2호', price: 190000, sizeNum: 2, allowFlavor: true, desc: '답례 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 15000, black_sesame: 20000, pumpkin: 20000 } },
+      { id: 'p64_2', name: '조각설기 64개 + 2호', price: 300000, sizeNum: 2, allowFlavor: true, desc: '대형 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 20000, black_sesame: 30000, pumpkin: 30000 } }
+    ];
+    const SET_ITEMS = [
+      { id: 'set3', name: '3종떡세트', price: 100000, sizeNum: 3, allowFlavor: false, desc: '기본 상자 + 쇼핑백 + 보자기 포장 무료 제공' },
+      { id: 'p9', name: '조각설기 9개', price: 28000, sizeNum: 1, allowFlavor: true, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' },
+      { id: 'susu', name: '수수팥떡', price: 38000, sizeNum: 1, allowFlavor: false, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' },
+      { id: 'injeolmi', name: '단호박인절미', price: 38000, sizeNum: 1, allowFlavor: false, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' },
+      { id: 'songpyeon', name: '송편(도장, 꽃송편)', price: 45000, sizeNum: 1, allowFlavor: false, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' }
+    ];
+    const PIG_ITEMS = [
+      { id: 'pig_s', name: '돼지케이크 소', price: 65000, sizeNum: 2, allowFlavor: false, baseFlavorLabel: '백설기 기본 제작', desc: '지름 약 17cm 돼지케이크 · 백설기 기본 · 창문상자 제공', notice: '지름 약 17cm · 백설기 기본' },
+      { id: 'pig_l', name: '돼지케이크 대', price: 110000, sizeNum: 4, allowFlavor: false, baseFlavorLabel: '백설기 기본 제작', desc: '지름 약 24cm 돼지케이크 · 백설기 기본 · 창문상자 제공', notice: '지름 약 24cm · 백설기 기본' },
+      { id: 'siru_18', name: '시루떡 18×18', price: 30000, sizeNum: 2, allowFlavor: false, desc: '18×18cm 시루떡 · 창문상자 제공', notice: '18×18 사이즈' },
+      { id: 'siru_24', name: '시루떡 24×24', price: 60000, sizeNum: 4, allowFlavor: false, desc: '24×24cm 시루떡 · 창문상자 제공', notice: '24×24 사이즈' }
+    ];
+    const SEOLGI_FLAVORS = [
+      { id: 'baek', name: '백설기', extraSmall: 0, extraLarge: 0 },
+      { id: 'honey', name: '꿀설기', extraSmall: 3000, extraLarge: 3000 },
+      { id: 'nut_honey', name: '견과꿀설기', extraSmall: 5000, extraLarge: 5000 },
+      { id: 'black_sesame', name: '흑임자설기', extraSmall: 5000, extraLarge: 7000 },
+      { id: 'pumpkin', name: '단호박설기', extraSmall: 5000, extraLarge: 7000 }
+    ];
 
-<script>
-const MENU_PHOTO_DEFAULTS = {
-anggeum: {
-crescent: './images/anggeum-crescent.jpg.jpg',
-wreath: './images/anggeum-wreath.jpg.jpg',
-blossom: './images/anggeum-blossom.jpg.jpg',
-tier2: './images/anggeum-tier2.jpg.jpg',
-tier3: './images/anggeum-tier3.jpg.jpg'
-},
-bojagi: {
-basic: './images/bojagi-basic.jpg.jpg',
-premium: './images/bojagi-tier2.jpg.jpg'
-},
-number: {
-num1: './images/number-cake.jpg.jpg',
-num2: './images/number-cake.jpg.jpg',
-num3: './images/number-cake.jpg.jpg'
-},
-piece: {
-p27_1: './images/piece-cake.jpg.jpg',
-p32_1: './images/piece-cake.jpg.jpg',
-p32_2: './images/piece-cake.jpg.jpg',
-p64_2: './images/piece-cake.jpg.jpg'
-},
-set: {
-set3: './images/set-3.jpg.jpg',
-p9: './images/set-p9.jpg.jpg',
-susu: './images/set-susu.jpg.jpg',
-injeolmi: './images/set-injeolmi.jpg.jpg',
-songpyeon: './images/set-songpyeon.jpg.jpg'
-},
-pig: {
-pig_s: './images/pig-cake.jpg.jpg',
-pig_l: './images/pig-cake.jpg.jpg',
-siru_18: './images/siru.jpg.jpg',
-siru_24: './images/siru.jpg.jpg'
-}
-};
+    const appState = {
+      category: 'anggeum', anggeumDesignId: 'crescent', anggeumSizeId: '1ho',
+      bojagiDesignId: 'basic', bojagiSizeId: '1ho',
+      numberDesignId: 'num1', numberDigitsText: '',
+      pieceItemId: 'p27_1',
+      setItemId: 'set3',
+      pigItemId: 'pig_s',
+      flavor1: 'baek', flavor2: 'baek', flavor3: 'baek',
+      boxType: 'window', setBojagiWrap: false, moneyCake: false, moneyBillsTier: '20to25',
+      customerRefPhotoName: '', customerRefPhotoDataUrl: '',
+      topperPhotoName: '', topperPhotoDataUrl: '',
+      digitCandles: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
+      heartCandleQty: 0, lettering: '', itemRequest: '', deliveryMethod: '매장 직접 픽업', cart: []
+    };
 
-const ANGGEUM_DESIGNS = [
-{ id: 'crescent', name: '크레센트형', sub: '반달 꽃 배치', desc: '크레센트형 - 케이크 위에 앙금꽃이 반달 모양으로 배치되는 시그니처 디자인입니다.', notice: '1호 ~ 4호 제작 가능', tierCount: 1, sizes: [
-{ id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 55000 },
-{ id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 75000 },
-{ id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 95000 },
-{ id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 115000 }
- ]},
-{ id: 'wreath', name: '리스형', sub: '둥근 화관', desc: '케이크 가장자리를 따라 둥글게 꽃이 둘러진 디자인입니다.', notice: '1호 ~ 4호 제작 가능', tierCount: 1, sizes: [
-{ id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 60000 },
-{ id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 80000 },
-{ id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 100000 },
-{ id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 120000 }
- ]},
-{ id: 'blossom', name: '블라썸', sub: '1·2호 전용', desc: '윗면을 가득 채운 꽃다발 스타일입니다.', notice: '1호·2호 전용', tierCount: 1, sizes: [
-{ id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 70000 },
-{ id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 90000 }
- ]},
-{ id: 'tier2', name: '2단 케이크', sub: '1+3 / 2+4', desc: '2단 앙금플라워 케이크입니다.', notice: '1가지 맛 변경 무료', tierCount: 2, sizes: [
-{ id: 't2_13', label: '1호+3호(10-12인)', sizeNum: 3, price: 160000 },
-{ id: 't2_24', label: '2호+4호(14-16인)', sizeNum: 4, price: 190000 }
- ]},
-{ id: 'tier3', name: '3단 케이크', sub: '미니+1+3 / 미니+2+4', desc: '3단 앙금플라워 케이크입니다.', notice: '1가지 맛 변경 무료', tierCount: 3, sizes: [
-{ id: 't3_m13', label: '미니+1호+3호', sizeNum: 3, price: 200000 },
-{ id: 't3_m24', label: '미니+2호+4호', sizeNum: 4, price: 220000 }
- ]}
-];
-const BOJAGI_DESIGNS = [
-{ id: 'basic', name: '베이직', sub: '정갈한 보자기', desc: '기본 보자기 케이크입니다.', notice: '1~4호 및 2단(1호+3호) 가능', sizes: [
-{ id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 80000, tierCount: 1 },
-{ id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 100000, tierCount: 1 },
-{ id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 120000, tierCount: 1 },
-{ id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 140000, tierCount: 1 },
-{ id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 200000, tierCount: 2 }
- ]},
-{ id: 'premium', name: '프리미엄', sub: '고급 주름', desc: '프리미엄 보자기 케이크입니다.', notice: '1~4호 및 2단(1호+3호) 가능', sizes: [
-{ id: '1ho', label: '1호(3-4인, 15cm)', sizeNum: 1, price: 90000, tierCount: 1 },
-{ id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 110000, tierCount: 1 },
-{ id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 130000, tierCount: 1 },
-{ id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 150000, tierCount: 1 },
-{ id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 220000, tierCount: 2 }
- ]}
-];
-const NUMBER_DESIGNS = [
-{
-id: 'num1', name: '숫자 한자리', sub: '50,000원~', digits: 1, basePrice: 50000, sizeNum: 1,
-desc: '한 자리 숫자케이크', notice: '백설기 기본(50,000) · 꿀 58,000 · 견과꿀/흑임자/단호박 55,000',
-fixedFlavorPrices: { baek: 50000, honey: 58000, nut_honey: 55000, black_sesame: 55000, pumpkin: 55000 }
-},
-{
-id: 'num2', name: '숫자 두자리', sub: '100,000원~', digits: 2, basePrice: 100000, sizeNum: 2,
-desc: '두 자리 숫자케이크', notice: '백설기 100,000 · 꿀 105,000 · 견과꿀/흑임자/단호박 110,000',
-fixedFlavorPrices: { baek: 100000, honey: 105000, nut_honey: 110000, black_sesame: 110000, pumpkin: 110000 }
-},
-{
-id: 'num3', name: '숫자 세자리', sub: '160,000원~', digits: 3, basePrice: 160000, sizeNum: 3,
-desc: '세 자리 숫자케이크', notice: '백설기 기본(160,000) · 꿀 163,000 · 견과꿀/흑임자/단호박 165,000',
-fixedFlavorPrices: { baek: 160000, honey: 163000, nut_honey: 165000, black_sesame: 165000, pumpkin: 165000 }
-}
- ];
-const PIECE_ITEMS = [
-{ id: 'p27_1', name: '조각설기 27개 + 1호', price: 160000, sizeNum: 1, allowFlavor: true, desc: '답례 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 10000, black_sesame: 20000, pumpkin: 20000 } },
-{ id: 'p32_1', name: '조각설기 32개 + 1호', price: 175000, sizeNum: 1, allowFlavor: true, desc: '답례 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 10000, black_sesame: 20000, pumpkin: 20000 } },
-{ id: 'p32_2', name: '조각설기 32개 + 2호', price: 190000, sizeNum: 2, allowFlavor: true, desc: '답례 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 15000, black_sesame: 20000, pumpkin: 20000 } },
-{ id: 'p64_2', name: '조각설기 64개 + 2호', price: 300000, sizeNum: 2, allowFlavor: true, desc: '대형 조각설기 세트 · 투명상자 기본', flavorExtras: { baek: 0, honey: 20000, black_sesame: 30000, pumpkin: 30000 } }
- ];
-const SET_ITEMS = [
-{ id: 'set3', name: '3종떡세트', price: 100000, sizeNum: 3, allowFlavor: false, desc: '기본 상자 + 쇼핑백 + 보자기 포장 무료 제공' },
-{ id: 'p9', name: '조각설기 9개', price: 28000, sizeNum: 1, allowFlavor: true, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' },
-{ id: 'susu', name: '수수팥떡', price: 38000, sizeNum: 1, allowFlavor: false, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' },
-{ id: 'injeolmi', name: '단호박인절미', price: 38000, sizeNum: 1, allowFlavor: false, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' },
-{ id: 'songpyeon', name: '송편(도장, 꽃송편)', price: 45000, sizeNum: 1, allowFlavor: false, desc: '기본 케이스 리본 + 쇼핑백 · 보자기 +3,000원' }
- ];
-const PIG_ITEMS = [
-{ id: 'pig_s', name: '돼지케이크 소', price: 65000, sizeNum: 2, allowFlavor: false, baseFlavorLabel: '백설기 기본 제작', desc: '지름 약 17cm 돼지케이크 · 백설기 기본 · 창문상자 제공', notice: '지름 약 17cm · 백설기 기본' },
-{ id: 'pig_l', name: '돼지케이크 대', price: 110000, sizeNum: 4, allowFlavor: false, baseFlavorLabel: '백설기 기본 제작', desc: '지름 약 24cm 돼지케이크 · 백설기 기본 · 창문상자 제공', notice: '지름 약 24cm · 백설기 기본' },
-{ id: 'siru_18', name: '시루떡 18×18', price: 30000, sizeNum: 2, allowFlavor: false, desc: '18×18cm 시루떡 · 창문상자 제공', notice: '18×18 사이즈' },
-{ id: 'siru_24', name: '시루떡 24×24', price: 60000, sizeNum: 4, allowFlavor: false, desc: '24×24cm 시루떡 · 창문상자 제공', notice: '24×24 사이즈' }
- ];
-const SEOLGI_FLAVORS = [
-{ id: 'baek', name: '백설기', extraSmall: 0, extraLarge: 0 },
-{ id: 'honey', name: '꿀설기', extraSmall: 3000, extraLarge: 3000 },
-{ id: 'nut_honey', name: '견과꿀설기', extraSmall: 5000, extraLarge: 5000 },
-{ id: 'black_sesame', name: '흑임자설기', extraSmall: 5000, extraLarge: 7000 },
-{ id: 'pumpkin', name: '단호박설기', extraSmall: 5000, extraLarge: 7000 }
- ];
-
-const appState = {
-category: 'anggeum', anggeumDesignId: 'crescent', anggeumSizeId: '1ho',
-bojagiDesignId: 'basic', bojagiSizeId: '1ho',
-numberDesignId: 'num1', numberDigitsText: '',
-pieceItemId: 'p27_1',
-setItemId: 'set3',
-pigItemId: 'pig_s',
-flavor1: 'baek', flavor2: 'baek', flavor3: 'baek',
-boxType: 'window', setBojagiWrap: false, moneyCake: false, moneyBillsTier: '20to25',
-customerRefPhotoName: '', customerRefPhotoDataUrl: '',
-topperPhotoName: '', topperPhotoDataUrl: '',
-digitCandles: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
-heartCandleQty: 0, lettering: '', itemRequest: '', deliveryMethod: '매장 직접 픽업', cart: []
-};
-
-const formatWon = n => Number(n).toLocaleString('ko-KR') + '원';
-function getAvailableFlavors() {
-if (appState.category === 'piece') {
-return SEOLGI_FLAVORS.filter(f => f.id !== 'nut_honey');
-}
-if (appState.category === 'set' && appState.setItemId === 'p9') {
-return SEOLGI_FLAVORS.filter(f => f.id === 'baek' || f.id === 'honey');
-}
-return SEOLGI_FLAVORS;
-}
-function getFlavorExtra(f, s, tierCount, tier, pieceItem = null) {
-if (pieceItem && pieceItem.flavorExtras && typeof pieceItem.flavorExtras[f.id] === 'number') {
-return pieceItem.flavorExtras[f.id];
-}
-if (tierCount === 2 && tier === 2 && (f.id === 'black_sesame' || f.id === 'pumpkin')) {
-return 5000;
-}
-return s >= 3 ? f.extraLarge : f.extraSmall;
-}
-function getCandleSummary() {
-let totalQty = 0; const parts = [];
-for (let d = 0; d <= 9; d++) { const q = appState.digitCandles[d] || 0; if (q > 0) { parts.push(숫자초 ${d}(${q})); totalQty += q; } }
-if (appState.heartCandleQty > 0) { parts.push(하트초(${appState.heartCandleQty})); totalQty += appState.heartCandleQty; } return { totalQty, totalPrice: totalQty * 1000, label: parts.join(', ') }; } function getActiveConfig() { if (appState.category === 'anggeum') { const d = ANGGEUM_DESIGNS.find(x =&gt; x.id === appState.anggeumDesignId) || ANGGEUM_DESIGNS[0]; const s = d.sizes.find(x =&gt; x.id === appState.anggeumSizeId) || d.sizes[0]; return { title:앙금플라워 (${d.name}) · ${s.label}, basePrice: s.price, sizeNum: s.sizeNum, tierCount: d.tierCount, previewTitle: d.name, previewDesc: d.desc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: false, pieceItem: null, allowMoneyCake: s.sizeNum &gt;= 2 }; } if (appState.category === 'bojagi') { const d = BOJAGI_DESIGNS.find(x =&gt; x.id === appState.bojagiDesignId) || BOJAGI_DESIGNS[0]; const s = d.sizes.find(x =&gt; x.id === appState.bojagiSizeId) || d.sizes[0]; const tierCount = s.tierCount || 1; return { title:보자기 ${d.name} · ${s.label}, basePrice: s.price, sizeNum: s.sizeNum, tierCount, previewTitle:보자기 ${d.name}, previewDesc: d.desc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: false, pieceItem: null, allowMoneyCake: tierCount < 2 && s.sizeNum >= 2 };
-}
-if (appState.category === 'number') {
-const d = NUMBER_DESIGNS.find(x => x.id === appState.numberDesignId) || NUMBER_DESIGNS[0];
-const price = d.fixedFlavorPrices[appState.flavor1] ?? d.basePrice;
-return { title: 숫자케이크 · ${d.name}, basePrice: price, sizeNum: d.sizeNum, tierCount: 1, previewTitle: d.name, previewDesc: d.desc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: true, numberDesign: d, pieceItem: null, allowMoneyCake: false }; } if (appState.category === 'pig') { const item = PIG_ITEMS.find(x =&gt; x.id === appState.pigItemId) || PIG_ITEMS[0]; return { title: item.name, basePrice: item.price, sizeNum: item.sizeNum, tierCount: 1, previewTitle: item.name, previewDesc: item.desc, previewNotice: item.notice || '', allowFlavor: false, isFixedNumber: false, pieceItem: null, pigItem: item, allowMoneyCake: false }; } const list = appState.category === 'piece' ? PIECE_ITEMS : SET_ITEMS; const curId = appState.category === 'piece' ? appState.pieceItemId : appState.setItemId; const item = list.find(x =&gt; x.id === curId) || list[0]; return { title: item.name, basePrice: item.price, sizeNum: item.sizeNum, tierCount: 1, previewTitle: item.name, previewDesc: item.desc, previewNotice: '', allowFlavor: item.allowFlavor, isFixedNumber: false, pieceItem: appState.category === 'piece' ? item : null, allowMoneyCake: false }; } function calculateCurrentSelection() { const cfg = getActiveConfig(); let total = cfg.basePrice; const lines = []; if (cfg.pigItem && cfg.pigItem.baseFlavorLabel) { lines.push(설기: ${cfg.pigItem.baseFlavorLabel});
-}
-if (cfg.allowFlavor) {
-const f1 = SEOLGI_FLAVORS.find(x => x.id === appState.flavor1) || SEOLGI_FLAVORS[0];
-if (cfg.isFixedNumber) {
-lines.push(설기 맛: ${f1.name} (${formatWon(cfg.basePrice)}));
-} else if (cfg.tierCount >= 2) {
-const f2 = SEOLGI_FLAVORS.find(x => x.id === appState.flavor2) || SEOLGI_FLAVORS[0];
-const extras = [
-getFlavorExtra(f1, cfg.sizeNum, cfg.tierCount, 1, cfg.pieceItem),
-getFlavorExtra(f2, cfg.sizeNum, cfg.tierCount, 2, cfg.pieceItem)
- ];
-if (cfg.tierCount === 3) {
-const f3 = SEOLGI_FLAVORS.find(x => x.id === appState.flavor3) || SEOLGI_FLAVORS[0];
-extras.push(getFlavorExtra(f3, 1, cfg.tierCount, 3, cfg.pieceItem));
-}
-const sum = extras.reduce((a, b) => a + b, 0);
-const discount = Math.max(...extras);
-total += sum - discount;
-lines.push(설기 맛: ${f1.name}, ${f2.name} (1가지 맛 변경 무료));
-} else {
-const ex = getFlavorExtra(f1, cfg.sizeNum, cfg.tierCount, 1, cfg.pieceItem);
-total += ex;
-lines.push(설기 맛: ${f1.name}${ex ? (+latex
-{formatWon(ex)})` : ''}`); } } const transparentFee = cfg.sizeNum &gt;= 3 ? 5000 : 3000; if (appState.category === 'set') { if (appState.setItemId === 'set3') { lines.push('포장: 기본 상자 + 쇼핑백 + 보자기 포장 무료 제공'); } else if (appState.setBojagiWrap) { total += 3000; lines.push('포장: 케이스 리본 + 쇼핑백 + 보자기 포장 (+3,000원)'); } else { lines.push('포장: 케이스 리본 + 쇼핑백 기본 제공'); } } else if (appState.category === 'piece') { lines.push('상자: 투명상자 기본 제공'); } else if (appState.category === 'pig') { lines.push('상자: 창문상자 기본 제공'); } else if (cfg.tierCount &lt; 2 && appState.boxType === 'transparent') { total += transparentFee; lines.push(`투명상자 (+
-
-{formatWon(transparentFee)})); } if (cfg.allowMoneyCake && appState.moneyCake) { const billEx = appState.moneyBillsTier === '25to40' ? 3000 : 0; total += 15000 + billEx; lines.push(반전케이크 (+15,000원, {appState.topperPhotoName}); } const c = getCandleSummary(); if (c.totalQty &gt; 0) { total += c.totalPrice; lines.push(초: latex
-{c.label}`); } if (appState.customerRefPhotoName) { lines.push(`참고 디자인 사진: 
-
-{appState.customerRefPhotoName} (채팅으로 사진 함께 전송)); } return { cfg, total, lines, transparentFee }; } function renderTabs() { ['anggeum', 'bojagi', 'number', 'piece', 'set', 'pig'].forEach(cat =&gt; { const btn = document.getElementById('tab-' + cat); btn.className =btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold latex
-{cat === appState.category ? 'bg-[#6B5744] text-white' : 'bg-[#F4F0E8] text-[#7A6E65]'}`; }); } function getCurrentMenuPhoto() { if (appState.category === 'anggeum') return MENU_PHOTO_DEFAULTS.anggeum[appState.anggeumDesignId] || ''; if (appState.category === 'bojagi') return MENU_PHOTO_DEFAULTS.bojagi[appState.bojagiDesignId] || ''; if (appState.category === 'number') return MENU_PHOTO_DEFAULTS.number[appState.numberDesignId] || ''; if (appState.category === 'piece') return MENU_PHOTO_DEFAULTS.piece[appState.pieceItemId] || ''; if (appState.category === 'set') return MENU_PHOTO_DEFAULTS.set[appState.setItemId] || ''; if (appState.category === 'pig') return MENU_PHOTO_DEFAULTS.pig[appState.pigItemId] || ''; return ''; } function renderPreviewGraphic(cfg) { const photo = getCurrentMenuPhoto(); if (photo) { return `<img src="
-
-{photo}" alt="latex
-{cfg.previewTitle} 사진" class="w-full h-full object-cover rounded-xl" />`; } return `<div class="w-24 h-24 rounded-full bg-[#F4F0E8] border border-[#C7B8A3] flex items-center justify-center text-xs font-bold text-[#6B5744] text-center px-2"&gt;
-
-{cfg.previewTitle}</div>; } function renderRefPhotoUI() { const hasPhoto = Boolean(appState.customerRefPhotoDataUrl); document.getElementById('clearRefPhotoBtn').classList.toggle('hidden', !hasPhoto); document.getElementById('refPhotoPreviewBox').classList.toggle('hidden', !hasPhoto); if (hasPhoto) { document.getElementById('refPhotoPreviewImg').src = appState.customerRefPhotoDataUrl; document.getElementById('refPhotoPreviewName').textContent = appState.customerRefPhotoName; } } function renderStep1() { const cfg = getActiveConfig(); const step1TitleEl = document.getElementById('step1Title'); const grid = document.getElementById('designGridContainer'); const sizeWrap = document.getElementById('sizeSectionWrapper'); const sizeGrid = document.getElementById('sizeGridContainer'); document.getElementById('numberDigitInputWrapper').classList.toggle('hidden', appState.category !== 'number'); sizeWrap.classList.toggle('hidden', appState.category === 'number' || appState.category === 'piece' || appState.category === 'set' || appState.category === 'pig'); if (appState.category === 'anggeum') { step1TitleEl.textContent = '앙금플라워 디자인 및 호수 선택'; grid.innerHTML = ANGGEUM_DESIGNS.map(d =&gt;<button type="button" onclick="selectAnggeumDesign('{d.id === appState.anggeumDesignId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">latex
-{d.name}&lt;/div&gt;&lt;div class="text-[11px] text-[#7A6E65]"&gt;
-
-{d.sub}</div></button>).join(''); const cur = ANGGEUM_DESIGNS.find(d =&gt; d.id === appState.anggeumDesignId) || ANGGEUM_DESIGNS[0]; sizeGrid.innerHTML = cur.sizes.map(s =&gt;<button type="button" onclick="selectAnggeumSize('{s.id === appState.anggeumSizeId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-[11px] sm:text-xs font-bold leading-snug break-keep">latex
-{s.label}&lt;/div&gt;&lt;div class="text-[11px] sm:text-xs font-bold text-[#6B5744] mt-0.5"&gt;
-
-{formatWon(s.price)}</div></button>).join(''); } else if (appState.category === 'bojagi') { step1TitleEl.textContent = '보자기 디자인 및 호수 선택'; grid.innerHTML = BOJAGI_DESIGNS.map(d =&gt;<button type="button" onclick="selectBojagiDesign('{d.id === appState.bojagiDesignId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">latex
-{d.name}&lt;/div&gt;&lt;div class="text-[11px] text-[#7A6E65]"&gt;
-
-{d.sub}</div></button>).join(''); const cur = BOJAGI_DESIGNS.find(d =&gt; d.id === appState.bojagiDesignId) || BOJAGI_DESIGNS[0]; sizeGrid.innerHTML = cur.sizes.map(s =&gt;<button type="button" onclick="selectBojagiSize('{s.id === appState.bojagiSizeId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-[11px] sm:text-xs font-bold leading-snug break-keep">latex
-{s.label}&lt;/div&gt;&lt;div class="text-[11px] sm:text-xs font-bold text-[#6B5744] mt-0.5"&gt;
-
-{formatWon(s.price)}</div></button>).join(''); } else if (appState.category === 'number') { step1TitleEl.textContent = '숫자케이크 선택'; grid.innerHTML = NUMBER_DESIGNS.map(d =&gt;<button type="button" onclick="selectNumberDesign('{d.id === appState.numberDesignId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">latex
-{d.name}&lt;/div&gt;&lt;div class="text-[11px] text-[#6B5744]"&gt;
-
-{d.sub}</div></button>).join(''); } else if (appState.category === 'piece') { step1TitleEl.textContent = '조각설기 케이크 선택'; const curId = appState.pieceItemId; grid.innerHTML = PIECE_ITEMS.map(item =&gt;<button type="button" onclick="selectPieceItem('{item.id === curId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">latex
-{item.name}&lt;/div&gt;&lt;div class="text-xs font-bold text-[#6B5744]"&gt;
-
-{formatWon(item.price)}</div></button>).join(''); } else if (appState.category === 'pig') { step1TitleEl.textContent = '돼지케이크 & 시루떡 선택'; const curId = appState.pigItemId; grid.innerHTML = PIG_ITEMS.map(item =&gt;<button type="button" onclick="selectPigItem('{item.id === curId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">latex
-{item.name}&lt;/div&gt;&lt;div class="text-[11px] text-[#7A6E65]"&gt;
-
-{item.notice}</div><div class="text-xs font-bold text-[#6B5744] mt-0.5">latex
-{formatWon(item.price)}&lt;/div&gt;&lt;/button>`).join(''); } else { step1TitleEl.textContent = '상차림 떡 세트 메뉴 선택'; const curId = appState.setItemId; grid.innerHTML = SET_ITEMS.map(item =&gt; `<button type="button" onclick="selectSetItem('
-
-{item.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left latex
-{item.id === curId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"&gt;&lt;div class="text-xs font-bold"&gt;
-
-{item.name}</div><div class="text-xs font-bold text-[#6B5744]">latex
-{formatWon(item.price)}&lt;/div&gt;&lt;/button>`).join(''); } renderRefPhotoUI(); document.getElementById('illustrationSvgMount').innerHTML = renderPreviewGraphic(cfg); document.getElementById('previewTitle').textContent = cfg.previewTitle; document.getElementById('previewDesc').textContent = cfg.previewDesc; document.getElementById('previewNotice').textContent = cfg.previewNotice; } function renderStep2() { const cfg = getActiveConfig(); const sec = document.getElementById('flavorStepSection'); sec.classList.toggle('hidden', !cfg.allowFlavor); document.getElementById('multiTierFreeBadge').classList.toggle('hidden', cfg.tierCount &lt; 2); const mount = document.getElementById('flavorSelectorsMount'); const flavors = getAvailableFlavors(); const renderGroup = (tier, sel) =&gt; `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"&gt;
-
-{flavors.map(f => {
-let badge = '기본 +0원';
-if (cfg.isFixedNumber && tier === 1) {
-const fixedPrice = cfg.numberDesign.fixedFlavorPrices[f.id];
-badge = f.id === 'baek' ? 기본 (${formatWon(fixedPrice)}): formatWon(fixedPrice); } else { const ex = getFlavorExtra(f, cfg.sizeNum, cfg.tierCount, tier, cfg.pieceItem); badge = ex ?+${formatWon(ex)} : '기본 +0원';
-}
-return <button type="button" onclick="selectFlavor(${tier},'${f.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left flex justify-between ${f.id === sel ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><span class="text-xs sm:text-sm font-bold">${f.name}&lt;/span&gt;&lt;span class="text-xs font-bold text-[#6B5744]"&gt;${badge}</span></button>; }).join('')}&lt;/div>;
-mount.innerHTML = renderGroup(1, appState.flavor1) + (cfg.tierCount >= 2 ? renderGroup(2, appState.flavor2) : '') + (cfg.tierCount === 3 ? renderGroup(3, appState.flavor3) : '');
-}
-function renderStep3() {
-const res = calculateCurrentSelection();
-const boxMount = document.getElementById('boxOptionsMount');
-if (appState.category === 'set') {
-if (appState.setItemId === 'set3') {
-boxMount.innerHTML = <div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold"&gt;기본 상자 + 쇼핑백 + 보자기 포장 무료 제공 (+0원)&lt;/div>;
-} else {
-boxMount.innerHTML = &lt;button type="button" onclick="selectSetBojagiWrap(false)" class="btn-tap p-3.5 rounded-2xl border-2 text-left${!appState.setBojagiWrap ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">케이스 리본 + 쇼핑백 기본</div><div class="text-[11px] text-[#7A6E65]">+0원</div></button>
-<button type="button" onclick="selectSetBojagiWrap(true)" class="btn-tap p-3.5 rounded-2xl border-2 text-left latex
-{appState.setBojagiWrap ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"&gt;&lt;div class="text-xs font-bold"&gt;보자기 포장 추가&lt;/div&gt;&lt;div class="text-[11px] text-[#6B5744]"&gt;+3,000원&lt;/div&gt;&lt;/button>`; } } else if (appState.category === 'piece') { boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold"&gt;조각설기 케이크는 투명상자 기본 제공 (+0원)&lt;/div>`; } else if (appState.category === 'pig') { boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold"&gt;창문상자 기본 제공 (+0원)&lt;/div>`; } else if (res.cfg.tierCount &gt;= 2) { boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold"&gt;2·3단은 기본 투명상자 무료 제공&lt;/div>`; } else { boxMount.innerHTML = ` &lt;button type="button" onclick="selectBoxType('window')" class="btn-tap p-3.5 rounded-2xl border-2 text-left 
-
-{appState.boxType === 'window' ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">창문상자 기본제공</div><div class="text-[11px] text-[#7A6E65]">+0원</div></button>
-<button type="button" onclick="selectBoxType('transparent')" class="btn-tap p-3.5 rounded-2xl border-2 text-left latex
-{appState.boxType === 'transparent' ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"&gt;&lt;div class="text-xs font-bold"&gt;투명상자 변경&lt;/div&gt;&lt;div class="text-[11px] text-[#6B5744]"&gt;+
-
-{formatWon(res.transparentFee)}</div></button>; } const mWrap = document.getElementById('moneyCakeOptionWrapper'); const mMount = document.getElementById('moneyCakeCardMount'); const canMoney = appState.category === 'anggeum' || appState.category === 'bojagi'; mWrap.classList.toggle('hidden', !canMoney); if (!canMoney) return; if (!res.cfg.allowMoneyCake) { mMount.innerHTML =<div class="p-3.5 rounded-2xl border border-[#E6DFD3] bg-[#F9F7F3] text-xs text-[#7A6E65]">1단 2호 사이즈부터 선택 가능합니다.</div>; return; } mMount.innerHTML =
-<button type="button" onclick="toggleMoneyCake()" class="btn-tap w-full p-3.5 rounded-2xl border-2 text-left flex justify-between latex
-{appState.moneyCake ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"&gt; &lt;div&gt;&lt;div class="text-xs font-bold"&gt;반전케이크 변경 (+15,000원)&lt;/div&gt;&lt;div class="text-[11px] text-[#6B5744]"&gt;용돈작업 + 기본토퍼 제공&lt;/div&gt;&lt;/div&gt; &lt;span class="text-xs font-bold text-[#6B5744]"&gt;+15,000원&lt;/span&gt; &lt;/button&gt; 
-
-{appState.moneyCake ? &lt;div class="mt-2.5 space-y-2.5 pl-2"&gt; &lt;label class="flex items-center gap-2 text-xs font-bold"&gt;&lt;input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '20to25' ? 'checked' : ''} onchange="selectMoneyBillsTier('20to25')" /> 용돈작업 20장~25장 (무료)</label>
-<label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '25to40' ? 'checked' : ''} onchange="selectMoneyBillsTier('25to40')" /&gt; 용돈작업 25장~40장 (+3,000원)&lt;/label&gt; &lt;div class="pt-1"&gt; &lt;label class="block text-xs font-bold mb-1"&gt;토퍼 사진 등록&lt;/label&gt; &lt;input type="file" accept="image/*" onchange="handleTopperPhotoChange(this)" class="text-xs" /&gt; ${appState.topperPhotoDataUrl ? <div class="mt-2 flex items-center gap-2"&gt;&lt;img src="${appState.topperPhotoDataUrl}" class="w-12 h-12 rounded object-cover" /><span class="text-xs">latex
-{appState.topperPhotoName}&lt;/span&gt;&lt;button type="button" onclick="clearTopperPhoto()" class="text-xs text-red-600 font-bold"&gt;삭제&lt;/button&gt;&lt;/div>` : ''} &lt;/div&gt; &lt;/div>` : ''}`; } function renderCandles() { const c = getCandleSummary(); document.getElementById('candleTotalSummaryBadge').textContent = `추가 
-
-{c.totalQty}개 (+latex
-{formatWon(c.totalPrice)})`; document.getElementById('digitCandleGridMount').innerHTML = Array.from({ length: 10 }, (_, d) =&gt; `<div class="rounded-xl border p-1.5 text-center bg-[#F9F7F3]"&gt;&lt;div class="text-xs font-bold"&gt;
-
-{d}</div><div class="flex justify-center gap-1 mt-1"><button type="button" onclick="adjustDigitCandle({appState.digitCandles[d] || 0}</span><button type="button" onclick="adjustDigitCandle(latex
-{d},1)" class="w-5 h-5 bg-[#6B5744] text-white rounded text-xs"&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div>`).join(''); document.getElementById('heartCandleMount').innerHTML = `<div class="rounded-xl border px-3.5 py-2.5 flex justify-between items-center bg-[#F9F7F3]"&gt;&lt;span class="text-xs font-bold"&gt;♥ 하트초&lt;/span&gt;&lt;div class="flex items-center gap-2"&gt;&lt;button type="button" onclick="adjustHeartCandle(-1)" class="w-7 h-7 bg-white border rounded"&gt;-&lt;/button&gt;&lt;span class="text-xs font-bold"&gt;
-
-{appState.heartCandleQty}</span><button type="button" onclick="adjustHeartCandle(1)" class="w-7 h-7 bg-[#6B5744] text-white rounded">+</button></div></div>; } function renderCurrentSummary() { const res = calculateCurrentSelection(); document.getElementById('currentItemPriceDisplay').textContent = formatWon(res.total); document.getElementById('currentItemSummaryBox').innerHTML =<div class="font-bold">latex
-{res.cfg.title}&lt;/div>` + res.lines.map(l =&gt; `<div class="text-[#7A6E65]"&gt;• 
-
-{l}</div>).join(''); updateOrderSheetPreview(); } function renderCart() { const mount = document.getElementById('cartListMount'); document.getElementById('cartBadgeCount').textContent = appState.cart.reduce((a, b) =&gt; a + b.qty, 0); if (!appState.cart.length) { mount.innerHTML =<div class="p-4 rounded-2xl border border-dashed text-center text-xs text-[#7A6E65]">장바구니가 비어 있습니다.</div>; document.getElementById('cartTotalPriceDisplay').textContent = '0원'; document.getElementById('mobileStickyAmount').textContent = '0원'; return; } let sum = 0; mount.innerHTML = appState.cart.map((item, i) =&gt; { sum += item.unitPrice * item.qty; return<div class="p-3 rounded-2xl bg-[#F9F7F3] border text-xs space-y-1"><div class="flex justify-between font-bold"><span>{item.title}</span><button type="button" onclick="removeCartItem({item.refPhotoName ? <div class="text-[11px] text-[#6B5744]"&gt;참고 사진: ${item.refPhotoName}</div>: ''}&lt;div class="flex justify-between items-center pt-1"&gt;&lt;div class="flex gap-1"&gt;&lt;button type="button" onclick="changeCartQty(${item.id},-1)" class="w-6 h-6 bg-white border rounded">-</button><span class="px-1 font-bold">{item.id},1)" class="w-6 h-6 bg-[#6B5744] text-white rounded">+</button></div><span class="font-bold text-[#6B5744]">latex
-{formatWon(item.unitPrice * item.qty)}&lt;/span&gt;&lt;/div&gt;&lt;/div>`; }).join(''); document.getElementById('cartTotalPriceDisplay').textContent = formatWon(sum); document.getElementById('mobileStickyAmount').textContent = formatWon(sum); } function updateOrderSheetPreview() { const res = calculateCurrentSelection(); const lines = [ '[LABINCAKE 라빈케이크 예약 주문서]', `• 성함: 
-
-{document.getElementById('orderName')?.value || '(미입력)'},• 연락처: {document.getElementById('orderDate')?.value || '(미선택)'} {appState.deliveryMethod},• 메뉴: {formatWon(res.total)}), ...res.lines.map(l =&gt; - {appState.lettering}); if (appState.itemRequest) lines.push(• 요청사항: ${appState.itemRequest}`);
-document.getElementById('orderSheetBox').value = lines.join('\n');
-}
-function selectCategory(c) {
-appState.category = c;
-appState.moneyCake = false;
-appState.setBojagiWrap = false;
-if (c === 'pig') appState.boxType = 'window';
-if (c === 'piece' && appState.flavor1 === 'nut_honey') appState.flavor1 = 'baek';
-if (c === 'set' && appState.setItemId === 'p9' && !['baek', 'honey'].includes(appState.flavor1)) appState.flavor1 = 'baek';
-renderAll();
-}
-function selectAnggeumDesign(id) { appState.anggeumDesignId = id; const d = ANGGEUM_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.anggeumSizeId)) appState.anggeumSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
-function selectAnggeumSize(id) { appState.anggeumSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
-function selectBojagiDesign(id) { appState.bojagiDesignId = id; const d = BOJAGI_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
-function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
-function selectNumberDesign(id) { appState.numberDesignId = id; renderAll(); }
-function handleCustomerRefPhotoChange(input) {
-const f = input.files && input.files[0];
-if (!f) return;
-appState.customerRefPhotoName = f.name;
-const r = new FileReader();
-r.onload = e => {
-appState.customerRefPhotoDataUrl = e.target.result || '';
-renderRefPhotoUI();
-renderCurrentSummary();
-showToast('참고 디자인 사진이 첨부되었습니다.');
-};
-r.readAsDataURL(f);
-}
-function clearCustomerRefPhoto() {
-appState.customerRefPhotoName = '';
-appState.customerRefPhotoDataUrl = '';
-const inp = document.getElementById('refPhotoInput');
-if (inp) inp.value = '';
-renderRefPhotoUI();
-renderCurrentSummary();
-showToast('첨부한 사진이 삭제되었습니다.');
-}
-function handleNumberDigitsInput(v) { appState.numberDigitsText = v; renderCurrentSummary(); }
-function selectPieceItem(id) { appState.pieceItemId = id; appState.moneyCake = false; renderAll(); }
-function selectSetItem(id) {
-appState.setItemId = id;
-appState.moneyCake = false;
-appState.setBojagiWrap = false;
-if (id === 'p9' && !['baek', 'honey'].includes(appState.flavor1)) appState.flavor1 = 'baek';
-renderAll();
-}
-function selectPigItem(id) { appState.pigItemId = id; appState.moneyCake = false; appState.boxType = 'window'; renderAll(); }
-function selectFlavor(t, id) { if (t === 1) appState.flavor1 = id; if (t === 2) appState.flavor2 = id; if (t === 3) appState.flavor3 = id; renderAll(); }
-function selectBoxType(t) { appState.boxType = t; renderAll(); }
-function selectSetBojagiWrap(enabled) { appState.setBojagiWrap = Boolean(enabled); renderAll(); }
-function toggleMoneyCake() { if (!getActiveConfig().allowMoneyCake) return; appState.moneyCake = !appState.moneyCake; renderAll(); }
-function selectMoneyBillsTier(t) { appState.moneyBillsTier = t; renderAll(); }
-function handleTopperPhotoChange(input) { const f = input.files && input.files[0]; if (!f) return; appState.topperPhotoName = f.name; const r = new FileReader(); r.onload = e => { appState.topperPhotoDataUrl = e.target.result || ''; renderStep3(); renderCurrentSummary(); }; r.readAsDataURL(f); }
-function clearTopperPhoto() { appState.topperPhotoName = ''; appState.topperPhotoDataUrl = ''; renderStep3(); renderCurrentSummary(); }
-function adjustDigitCandle(d, delta) { appState.digitCandles[d] = Math.max(0, (appState.digitCandles[d] || 0) + delta); renderCandles(); renderCurrentSummary(); }
-function adjustHeartCandle(delta) { appState.heartCandleQty = Math.max(0, appState.heartCandleQty + delta); renderCandles(); renderCurrentSummary(); }
-function handleLetteringInput(v) { appState.lettering = v; renderCurrentSummary(); }
-function handleItemRequestInput(v) { appState.itemRequest = v; renderCurrentSummary(); }
-function selectDeliveryMethod(m) { appState.deliveryMethod = m; updateOrderSheetPreview(); }
-function addCurrentToCart() { const res = calculateCurrentSelection(); appState.cart.push({ id: Date.now() + Math.random(), title: res.cfg.title, unitPrice: res.total, qty: 1, refPhotoName: appState.customerRefPhotoName || '' }); renderCart(); updateOrderSheetPreview(); showToast('장바구니에 담겼습니다.'); }
-function changeCartQty(id, d) { const it = appState.cart.find(x => x.id === id); if (it) it.qty = Math.max(1, it.qty + d); renderCart(); updateOrderSheetPreview(); }
-function removeCartItem(id) { appState.cart = appState.cart.filter(x => x.id !== id); renderCart(); updateOrderSheetPreview(); }
-function clearCart() { appState.cart = []; renderCart(); updateOrderSheetPreview(); }
-function copyOrderSheetAndGuide() {
-const b = document.getElementById('orderSheetBox');
-b.select();
-document.execCommand('copy');
-document.getElementById('copyGuidePhotoHint').classList.toggle('hidden', !appState.customerRefPhotoName);
-document.getElementById('copyGuideModal').classList.remove('hidden');
-}
-function closeCopyGuideModal() { document.getElementById('copyGuideModal').classList.add('hidden'); }
-function openGuideModal() { document.getElementById('guideModal').classList.remove('hidden'); }
-function closeGuideModal() { document.getElementById('guideModal').classList.add('hidden'); }
-function openIllustrationLightbox() {
-const c = getActiveConfig();
-document.getElementById('lightboxSvgContainer').innerHTML = renderPreviewGraphic(c);
-document.getElementById('lightboxTitle').textContent = c.previewTitle;
-document.getElementById('lightboxSub').textContent = c.previewNotice;
-document.getElementById('lightboxOverlay').classList.remove('hidden');
-}
-function closeIllustrationLightbox() { document.getElementById('lightboxOverlay').classList.add('hidden'); }
-function scrollToCartPanel() { document.getElementById('cartAndOrderPanel').scrollIntoView({ behavior: 'smooth' }); }
-function showToast(m) { const t = document.getElementById('toastBanner'); document.getElementById('toastText').textContent = m; t.classList.remove('opacity-0'); setTimeout(() => t.classList.add('opacity-0'), 2000); }
-function renderAll() { renderTabs(); renderStep1(); renderStep2(); renderStep3(); renderCandles(); renderCurrentSummary(); renderCart(); updateOrderSheetPreview(); }
-window.addEventListener('DOMContentLoaded', renderAll);
-</script>
+    const formatWon = n => Number(n).toLocaleString('ko-KR') + '원';
+    function getAvailableFlavors() {
+      if (appState.category === 'piece') {
+        return SEOLGI_FLAVORS.filter(f => f.id !== 'nut_honey');
+      }
+      if (appState.category === 'set' && appState.setItemId === 'p9') {
+        return SEOLGI_FLAVORS.filter(f => f.id === 'baek' || f.id === 'honey');
+      }
+      return SEOLGI_FLAVORS;
+    }
+    function getFlavorExtra(f, s, tierCount, tier, pieceItem = null) {
+      if (pieceItem && pieceItem.flavorExtras && typeof pieceItem.flavorExtras[f.id] === 'number') {
+        return pieceItem.flavorExtras[f.id];
+      }
+      if (tierCount === 2 && tier === 2 && (f.id === 'black_sesame' || f.id === 'pumpkin')) {
+        return 5000;
+      }
+      return s >= 3 ? f.extraLarge : f.extraSmall;
+    }
+    function getCandleSummary() {
+      let totalQty = 0; const parts = [];
+      for (let d = 0; d <= 9; d++) { const q = appState.digitCandles[d] || 0; if (q > 0) { parts.push(`숫자초 ${d}(${q})`); totalQty += q; } }
+      if (appState.heartCandleQty > 0) { parts.push(`하트초(${appState.heartCandleQty})`); totalQty += appState.heartCandleQty; }
+      return { totalQty, totalPrice: totalQty * 1000, label: parts.join(', ') };
+    }
+    function getActiveConfig() {
+      if (appState.category === 'anggeum') {
+        const d = ANGGEUM_DESIGNS.find(x => x.id === appState.anggeumDesignId) || ANGGEUM_DESIGNS[0];
+        const s = d.sizes.find(x => x.id === appState.anggeumSizeId) || d.sizes[0];
+        return { title: `앙금플라워 (${d.name}) · ${s.label}`, basePrice: s.price, sizeNum: s.sizeNum, tierCount: d.tierCount, previewTitle: d.name, previewDesc: d.desc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: false, pieceItem: null, allowMoneyCake: s.sizeNum >= 2 };
+      }
+      if (appState.category === 'bojagi') {
+        const d = BOJAGI_DESIGNS.find(x => x.id === appState.bojagiDesignId) || BOJAGI_DESIGNS[0];
+        const s = d.sizes.find(x => x.id === appState.bojagiSizeId) || d.sizes[0];
+        const tierCount = s.tierCount || 1;
+        return { title: `보자기 ${d.name} · ${s.label}`, basePrice: s.price, sizeNum: s.sizeNum, tierCount, previewTitle: `보자기 ${d.name}`, previewDesc: d.desc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: false, pieceItem: null, allowMoneyCake: tierCount < 2 && s.sizeNum >= 2 };
+      }
+      if (appState.category === 'number') {
+        const d = NUMBER_DESIGNS.find(x => x.id === appState.numberDesignId) || NUMBER_DESIGNS[0];
+        const price = d.fixedFlavorPrices[appState.flavor1] ?? d.basePrice;
+        return { title: `숫자케이크 · ${d.name}`, basePrice: price, sizeNum: d.sizeNum, tierCount: 1, previewTitle: d.name, previewDesc: d.desc, previewNotice: d.notice, allowFlavor: true, isFixedNumber: true, numberDesign: d, pieceItem: null, allowMoneyCake: false };
+      }
+      if (appState.category === 'pig') {
+        const item = PIG_ITEMS.find(x => x.id === appState.pigItemId) || PIG_ITEMS[0];
+        return { title: item.name, basePrice: item.price, sizeNum: item.sizeNum, tierCount: 1, previewTitle: item.name, previewDesc: item.desc, previewNotice: item.notice || '', allowFlavor: false, isFixedNumber: false, pieceItem: null, pigItem: item, allowMoneyCake: false };
+      }
+      const list = appState.category === 'piece' ? PIECE_ITEMS : SET_ITEMS;
+      const curId = appState.category === 'piece' ? appState.pieceItemId : appState.setItemId;
+      const item = list.find(x => x.id === curId) || list[0];
+      return { title: item.name, basePrice: item.price, sizeNum: item.sizeNum, tierCount: 1, previewTitle: item.name, previewDesc: item.desc, previewNotice: '', allowFlavor: item.allowFlavor, isFixedNumber: false, pieceItem: appState.category === 'piece' ? item : null, allowMoneyCake: false };
+    }
+    function calculateCurrentSelection() {
+      const cfg = getActiveConfig(); let total = cfg.basePrice; const lines = [];
+      if (cfg.pigItem && cfg.pigItem.baseFlavorLabel) {
+        lines.push(`설기: ${cfg.pigItem.baseFlavorLabel}`);
+      }
+      if (cfg.allowFlavor) {
+        const f1 = SEOLGI_FLAVORS.find(x => x.id === appState.flavor1) || SEOLGI_FLAVORS[0];
+        if (cfg.isFixedNumber) {
+          lines.push(`설기 맛: ${f1.name} (${formatWon(cfg.basePrice)})`);
+        } else if (cfg.tierCount >= 2) {
+          const f2 = SEOLGI_FLAVORS.find(x => x.id === appState.flavor2) || SEOLGI_FLAVORS[0];
+          const extras = [
+            getFlavorExtra(f1, cfg.sizeNum, cfg.tierCount, 1, cfg.pieceItem),
+            getFlavorExtra(f2, cfg.sizeNum, cfg.tierCount, 2, cfg.pieceItem)
+          ];
+          if (cfg.tierCount === 3) {
+            const f3 = SEOLGI_FLAVORS.find(x => x.id === appState.flavor3) || SEOLGI_FLAVORS[0];
+            extras.push(getFlavorExtra(f3, 1, cfg.tierCount, 3, cfg.pieceItem));
+          }
+          const sum = extras.reduce((a, b) => a + b, 0);
+          const discount = Math.max(...extras);
+          total += sum - discount;
+          lines.push(`설기 맛: ${f1.name}, ${f2.name} (1가지 맛 변경 무료)`);
+        } else {
+          const ex = getFlavorExtra(f1, cfg.sizeNum, cfg.tierCount, 1, cfg.pieceItem);
+          total += ex;
+          lines.push(`설기 맛: ${f1.name}${ex ? ` (+${formatWon(ex)})` : ''}`);
+        }
+      }
+      const transparentFee = cfg.sizeNum >= 3 ? 5000 : 3000;
+      if (appState.category === 'set') {
+        if (appState.setItemId === 'set3') {
+          lines.push('포장: 기본 상자 + 쇼핑백 + 보자기 포장 무료 제공');
+        } else if (appState.setBojagiWrap) {
+          total += 3000;
+          lines.push('포장: 케이스 리본 + 쇼핑백 + 보자기 포장 (+3,000원)');
+        } else {
+          lines.push('포장: 케이스 리본 + 쇼핑백 기본 제공');
+        }
+      } else if (appState.category === 'piece') {
+        lines.push('상자: 투명상자 기본 제공');
+      } else if (appState.category === 'pig') {
+        lines.push('상자: 창문상자 기본 제공');
+      } else if (cfg.tierCount < 2 && appState.boxType === 'transparent') {
+        total += transparentFee;
+        lines.push(`투명상자 (+${formatWon(transparentFee)})`);
+      }
+      if (cfg.allowMoneyCake && appState.moneyCake) {
+        const billEx = appState.moneyBillsTier === '25to40' ? 3000 : 0;
+        total += 15000 + billEx;
+        lines.push(`반전케이크 (+15,000원, ${billEx ? '25~40장 +3,000원' : '20~25장 무료'})`);
+        if (appState.topperPhotoName) lines.push(`토퍼 사진: ${appState.topperPhotoName}`);
+      }
+      const c = getCandleSummary();
+      if (c.totalQty > 0) { total += c.totalPrice; lines.push(`초: ${c.label}`); }
+      if (appState.customerRefPhotoName) {
+        lines.push(`참고 디자인 사진: ${appState.customerRefPhotoName} (채팅으로 사진 함께 전송)`);
+      }
+      return { cfg, total, lines, transparentFee };
+    }
+    function renderTabs() {
+      ['anggeum', 'bojagi', 'number', 'piece', 'set', 'pig'].forEach(cat => {
+        const btn = document.getElementById('tab-' + cat);
+        btn.className = `btn-tap py-3.5 px-3 rounded-2xl text-xs sm:text-sm font-bold ${cat === appState.category ? 'bg-[#6B5744] text-white' : 'bg-[#F4F0E8] text-[#7A6E65]'}`;
+      });
+    }
+    function getCurrentMenuPhoto() {
+      if (appState.category === 'anggeum') return MENU_PHOTO_DEFAULTS.anggeum[appState.anggeumDesignId] || '';
+      if (appState.category === 'bojagi') return MENU_PHOTO_DEFAULTS.bojagi[appState.bojagiDesignId] || '';
+      if (appState.category === 'number') return MENU_PHOTO_DEFAULTS.number[appState.numberDesignId] || '';
+      if (appState.category === 'piece') return MENU_PHOTO_DEFAULTS.piece[appState.pieceItemId] || '';
+      if (appState.category === 'set') return MENU_PHOTO_DEFAULTS.set[appState.setItemId] || '';
+      if (appState.category === 'pig') return MENU_PHOTO_DEFAULTS.pig[appState.pigItemId] || '';
+      return '';
+    }
+    function renderPreviewGraphic(cfg) {
+      const photo = getCurrentMenuPhoto();
+      if (photo) {
+        return `<img src="${photo}" alt="${cfg.previewTitle} 사진" class="w-full h-full object-cover rounded-xl" />`;
+      }
+      return `<div class="w-24 h-24 rounded-full bg-[#F4F0E8] border border-[#C7B8A3] flex items-center justify-center text-xs font-bold text-[#6B5744] text-center px-2">${cfg.previewTitle}</div>`;
+    }
+    function renderRefPhotoUI() {
+      const hasPhoto = Boolean(appState.customerRefPhotoDataUrl);
+      document.getElementById('clearRefPhotoBtn').classList.toggle('hidden', !hasPhoto);
+      document.getElementById('refPhotoPreviewBox').classList.toggle('hidden', !hasPhoto);
+      if (hasPhoto) {
+        document.getElementById('refPhotoPreviewImg').src = appState.customerRefPhotoDataUrl;
+        document.getElementById('refPhotoPreviewName').textContent = appState.customerRefPhotoName;
+      }
+    }
+    function renderStep1() {
+      const cfg = getActiveConfig();
+      const step1TitleEl = document.getElementById('step1Title');
+      const grid = document.getElementById('designGridContainer');
+      const sizeWrap = document.getElementById('sizeSectionWrapper');
+      const sizeGrid = document.getElementById('sizeGridContainer');
+      document.getElementById('numberDigitInputWrapper').classList.toggle('hidden', appState.category !== 'number');
+      sizeWrap.classList.toggle('hidden', appState.category === 'number' || appState.category === 'piece' || appState.category === 'set' || appState.category === 'pig');
+      if (appState.category === 'anggeum') {
+        step1TitleEl.textContent = '앙금플라워 디자인 및 호수 선택';
+        grid.innerHTML = ANGGEUM_DESIGNS.map(d => `<button type="button" onclick="selectAnggeumDesign('${d.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${d.id === appState.anggeumDesignId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">${d.name}</div><div class="text-[11px] text-[#7A6E65]">${d.sub}</div></button>`).join('');
+        const cur = ANGGEUM_DESIGNS.find(d => d.id === appState.anggeumDesignId) || ANGGEUM_DESIGNS[0];
+        sizeGrid.innerHTML = cur.sizes.map(s => `<button type="button" onclick="selectAnggeumSize('${s.id}')" class="btn-tap p-2.5 sm:p-3 rounded-2xl border-2 text-left min-w-0 ${s.id === appState.anggeumSizeId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-[11px] sm:text-xs font-bold leading-snug break-keep">${s.label}</div><div class="text-[11px] sm:text-xs font-bold text-[#6B5744] mt-0.5">${formatWon(s.price)}</div></button>`).join('');
+      } else if (appState.category === 'bojagi') {
+        step1TitleEl.textContent = '보자기 디자인 및 호수 선택';
+        grid.innerHTML = BOJAGI_DESIGNS.map(d => `<button type="button" onclick="selectBojagiDesign('${d.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${d.id === appState.bojagiDesignId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">${d.name}</div><div class="text-[11px] text-[#7A6E65]">${d.sub}</div></button>`).join('');
+        const cur = BOJAGI_DESIGNS.find(d => d.id === appState.bojagiDesignId) || BOJAGI_DESIGNS[0];
+        sizeGrid.innerHTML = cur.sizes.map(s => `<button type="button" onclick="selectBojagiSize('${s.id}')" class="btn-tap p-2.5 sm:p-3 rounded-2xl border-2 text-left min-w-0 ${s.id === appState.bojagiSizeId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-[11px] sm:text-xs font-bold leading-snug break-keep">${s.label}</div><div class="text-[11px] sm:text-xs font-bold text-[#6B5744] mt-0.5">${formatWon(s.price)}</div></button>`).join('');
+      } else if (appState.category === 'number') {
+        step1TitleEl.textContent = '숫자케이크 선택';
+        grid.innerHTML = NUMBER_DESIGNS.map(d => `<button type="button" onclick="selectNumberDesign('${d.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${d.id === appState.numberDesignId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">${d.name}</div><div class="text-[11px] text-[#6B5744]">${d.sub}</div></button>`).join('');
+      } else if (appState.category === 'piece') {
+        step1TitleEl.textContent = '조각설기 케이크 선택';
+        const curId = appState.pieceItemId;
+        grid.innerHTML = PIECE_ITEMS.map(item => `<button type="button" onclick="selectPieceItem('${item.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${item.id === curId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">${item.name}</div><div class="text-xs font-bold text-[#6B5744]">${formatWon(item.price)}</div></button>`).join('');
+      } else if (appState.category === 'pig') {
+        step1TitleEl.textContent = '돼지케이크 & 시루떡 선택';
+        const curId = appState.pigItemId;
+        grid.innerHTML = PIG_ITEMS.map(item => `<button type="button" onclick="selectPigItem('${item.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${item.id === curId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">${item.name}</div><div class="text-[11px] text-[#7A6E65]">${item.notice}</div><div class="text-xs font-bold text-[#6B5744] mt-0.5">${formatWon(item.price)}</div></button>`).join('');
+      } else {
+        step1TitleEl.textContent = '상차림 떡 세트 메뉴 선택';
+        const curId = appState.setItemId;
+        grid.innerHTML = SET_ITEMS.map(item => `<button type="button" onclick="selectSetItem('${item.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${item.id === curId ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">${item.name}</div><div class="text-xs font-bold text-[#6B5744]">${formatWon(item.price)}</div></button>`).join('');
+      }
+      renderRefPhotoUI();
+      document.getElementById('illustrationSvgMount').innerHTML = renderPreviewGraphic(cfg);
+      document.getElementById('previewTitle').textContent = cfg.previewTitle;
+      document.getElementById('previewDesc').textContent = cfg.previewDesc;
+      document.getElementById('previewNotice').textContent = cfg.previewNotice;
+    }
+    function renderStep2() {
+      const cfg = getActiveConfig();
+      const sec = document.getElementById('flavorStepSection');
+      sec.classList.toggle('hidden', !cfg.allowFlavor);
+      document.getElementById('multiTierFreeBadge').classList.toggle('hidden', cfg.tierCount < 2);
+      const mount = document.getElementById('flavorSelectorsMount');
+      const flavors = getAvailableFlavors();
+      const renderGroup = (tier, sel) => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${flavors.map(f => {
+        let badge = '기본 +0원';
+        if (cfg.isFixedNumber && tier === 1) {
+          const fixedPrice = cfg.numberDesign.fixedFlavorPrices[f.id];
+          badge = f.id === 'baek' ? `기본 (${formatWon(fixedPrice)})` : formatWon(fixedPrice);
+        } else {
+          const ex = getFlavorExtra(f, cfg.sizeNum, cfg.tierCount, tier, cfg.pieceItem);
+          badge = ex ? `+${formatWon(ex)}` : '기본 +0원';
+        }
+        return `<button type="button" onclick="selectFlavor(${tier},'${f.id}')" class="btn-tap p-3.5 rounded-2xl border-2 text-left flex justify-between ${f.id === sel ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><span class="text-xs sm:text-sm font-bold">${f.name}</span><span class="text-xs font-bold text-[#6B5744]">${badge}</span></button>`;
+      }).join('')}</div>`;
+      mount.innerHTML = renderGroup(1, appState.flavor1) + (cfg.tierCount >= 2 ? renderGroup(2, appState.flavor2) : '') + (cfg.tierCount === 3 ? renderGroup(3, appState.flavor3) : '');
+    }
+    function renderStep3() {
+      const res = calculateCurrentSelection();
+      const boxMount = document.getElementById('boxOptionsMount');
+      if (appState.category === 'set') {
+        if (appState.setItemId === 'set3') {
+          boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">기본 상자 + 쇼핑백 + 보자기 포장 무료 제공 (+0원)</div>`;
+        } else {
+          boxMount.innerHTML = `
+            <button type="button" onclick="selectSetBojagiWrap(false)" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${!appState.setBojagiWrap ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">케이스 리본 + 쇼핑백 기본</div><div class="text-[11px] text-[#7A6E65]">+0원</div></button>
+            <button type="button" onclick="selectSetBojagiWrap(true)" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${appState.setBojagiWrap ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">보자기 포장 추가</div><div class="text-[11px] text-[#6B5744]">+3,000원</div></button>`;
+        }
+      } else if (appState.category === 'piece') {
+        boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">조각설기 케이크는 투명상자 기본 제공 (+0원)</div>`;
+      } else if (appState.category === 'pig') {
+        boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">창문상자 기본 제공 (+0원)</div>`;
+      } else if (res.cfg.tierCount >= 2) {
+        boxMount.innerHTML = `<div class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-[#6B5744] bg-[#F4F0E8] text-xs font-bold">2·3단은 기본 투명상자 무료 제공</div>`;
+      } else {
+        boxMount.innerHTML = `
+          <button type="button" onclick="selectBoxType('window')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${appState.boxType === 'window' ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">창문상자 기본제공</div><div class="text-[11px] text-[#7A6E65]">+0원</div></button>
+          <button type="button" onclick="selectBoxType('transparent')" class="btn-tap p-3.5 rounded-2xl border-2 text-left ${appState.boxType === 'transparent' ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}"><div class="text-xs font-bold">투명상자 변경</div><div class="text-[11px] text-[#6B5744]">+${formatWon(res.transparentFee)}</div></button>`;
+      }
+      const mWrap = document.getElementById('moneyCakeOptionWrapper');
+      const mMount = document.getElementById('moneyCakeCardMount');
+      const canMoney = appState.category === 'anggeum' || appState.category === 'bojagi';
+      mWrap.classList.toggle('hidden', !canMoney);
+      if (!canMoney) return;
+      if (!res.cfg.allowMoneyCake) {
+        mMount.innerHTML = `<div class="p-3.5 rounded-2xl border border-[#E6DFD3] bg-[#F9F7F3] text-xs text-[#7A6E65]">1단 2호 사이즈부터 선택 가능합니다.</div>`;
+        return;
+      }
+      mMount.innerHTML = `
+        <button type="button" onclick="toggleMoneyCake()" class="btn-tap w-full p-3.5 rounded-2xl border-2 text-left flex justify-between ${appState.moneyCake ? 'border-[#6B5744] bg-[#F4F0E8]' : 'border-[#E6DFD3] bg-white'}">
+          <div><div class="text-xs font-bold">반전케이크 변경 (+15,000원)</div><div class="text-[11px] text-[#6B5744]">용돈작업 + 기본토퍼 제공</div></div>
+          <span class="text-xs font-bold text-[#6B5744]">+15,000원</span>
+        </button>
+        ${appState.moneyCake ? `
+          <div class="mt-2.5 space-y-2.5 pl-2">
+            <label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '20to25' ? 'checked' : ''} onchange="selectMoneyBillsTier('20to25')" /> 용돈작업 20장~25장 (무료)</label>
+            <label class="flex items-center gap-2 text-xs font-bold"><input type="radio" name="moneyBillsTier" ${appState.moneyBillsTier === '25to40' ? 'checked' : ''} onchange="selectMoneyBillsTier('25to40')" /> 용돈작업 25장~40장 (+3,000원)</label>
+            <div class="pt-1">
+              <label class="block text-xs font-bold mb-1">토퍼 사진 등록</label>
+              <input type="file" accept="image/*" onchange="handleTopperPhotoChange(this)" class="text-xs" />
+              ${appState.topperPhotoDataUrl ? `<div class="mt-2 flex items-center gap-2"><img src="${appState.topperPhotoDataUrl}" class="w-12 h-12 rounded object-cover" /><span class="text-xs">${appState.topperPhotoName}</span><button type="button" onclick="clearTopperPhoto()" class="text-xs text-red-600 font-bold">삭제</button></div>` : ''}
+            </div>
+          </div>` : ''}`;
+    }
+    function renderCandles() {
+      const c = getCandleSummary();
+      document.getElementById('candleTotalSummaryBadge').textContent = `추가 ${c.totalQty}개 (+${formatWon(c.totalPrice)})`;
+      document.getElementById('digitCandleGridMount').innerHTML = Array.from({ length: 10 }, (_, d) => `<div class="rounded-xl border p-1.5 text-center bg-[#F9F7F3]"><div class="text-xs font-bold">${d}</div><div class="flex justify-center gap-1 mt-1"><button type="button" onclick="adjustDigitCandle(${d},-1)" class="w-5 h-5 bg-white border rounded text-xs">-</button><span class="text-xs font-bold">${appState.digitCandles[d] || 0}</span><button type="button" onclick="adjustDigitCandle(${d},1)" class="w-5 h-5 bg-[#6B5744] text-white rounded text-xs">+</button></div></div>`).join('');
+      document.getElementById('heartCandleMount').innerHTML = `<div class="rounded-xl border px-3.5 py-2.5 flex justify-between items-center bg-[#F9F7F3]"><span class="text-xs font-bold">♥ 하트초</span><div class="flex items-center gap-2"><button type="button" onclick="adjustHeartCandle(-1)" class="w-7 h-7 bg-white border rounded">-</button><span class="text-xs font-bold">${appState.heartCandleQty}</span><button type="button" onclick="adjustHeartCandle(1)" class="w-7 h-7 bg-[#6B5744] text-white rounded">+</button></div></div>`;
+    }
+    function renderCurrentSummary() {
+      const res = calculateCurrentSelection();
+      document.getElementById('currentItemPriceDisplay').textContent = formatWon(res.total);
+      document.getElementById('currentItemSummaryBox').innerHTML = `<div class="font-bold">${res.cfg.title}</div>` + res.lines.map(l => `<div class="text-[#7A6E65]">• ${l}</div>`).join('');
+      updateOrderSheetPreview();
+    }
+    function renderCart() {
+      const mount = document.getElementById('cartListMount');
+      document.getElementById('cartBadgeCount').textContent = appState.cart.reduce((a, b) => a + b.qty, 0);
+      if (!appState.cart.length) {
+        mount.innerHTML = `<div class="p-4 rounded-2xl border border-dashed text-center text-xs text-[#7A6E65]">장바구니가 비어 있습니다.</div>`;
+        document.getElementById('cartTotalPriceDisplay').textContent = '0원';
+        document.getElementById('mobileStickyAmount').textContent = '0원';
+        return;
+      }
+      let sum = 0;
+      mount.innerHTML = appState.cart.map((item, i) => {
+        sum += item.unitPrice * item.qty;
+        return `<div class="p-3 rounded-2xl bg-[#F9F7F3] border text-xs space-y-1"><div class="flex justify-between font-bold"><span>${i + 1}. ${item.title}</span><button type="button" onclick="removeCartItem(${item.id})" class="text-red-600">삭제</button></div>${item.refPhotoName ? `<div class="text-[11px] text-[#6B5744]">참고 사진: ${item.refPhotoName}</div>` : ''}<div class="flex justify-between items-center pt-1"><div class="flex gap-1"><button type="button" onclick="changeCartQty(${item.id},-1)" class="w-6 h-6 bg-white border rounded">-</button><span class="px-1 font-bold">${item.qty}</span><button type="button" onclick="changeCartQty(${item.id},1)" class="w-6 h-6 bg-[#6B5744] text-white rounded">+</button></div><span class="font-bold text-[#6B5744]">${formatWon(item.unitPrice * item.qty)}</span></div></div>`;
+      }).join('');
+      document.getElementById('cartTotalPriceDisplay').textContent = formatWon(sum);
+      document.getElementById('mobileStickyAmount').textContent = formatWon(sum);
+    }
+    function updateOrderSheetPreview() {
+      const res = calculateCurrentSelection();
+      const lines = [
+        '[LABINCAKE 라빈케이크 예약 주문서]',
+        `• 성함: ${document.getElementById('orderName')?.value || '(미입력)'}`,
+        `• 연락처: ${document.getElementById('orderPhone')?.value || '(미입력)'}`,
+        `• 픽업일시: ${document.getElementById('orderDate')?.value || '(미선택)'} ${document.getElementById('orderTime')?.value || ''}`,
+        `• 수령: ${appState.deliveryMethod}`,
+        `• 메뉴: ${res.cfg.title} (${formatWon(res.total)})`,
+        ...res.lines.map(l => `  - ${l}`)
+      ];
+      if (appState.lettering) lines.push(`• 레터링: ${appState.lettering}`);
+      if (appState.itemRequest) lines.push(`• 요청사항: ${appState.itemRequest}`);
+      document.getElementById('orderSheetBox').value = lines.join('\n');
+    }
+    function selectCategory(c) {
+      appState.category = c;
+      appState.moneyCake = false;
+      appState.setBojagiWrap = false;
+      if (c === 'pig') appState.boxType = 'window';
+      if (c === 'piece' && appState.flavor1 === 'nut_honey') appState.flavor1 = 'baek';
+      if (c === 'set' && appState.setItemId === 'p9' && !['baek', 'honey'].includes(appState.flavor1)) appState.flavor1 = 'baek';
+      renderAll();
+    }
+    function selectAnggeumDesign(id) { appState.anggeumDesignId = id; const d = ANGGEUM_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.anggeumSizeId)) appState.anggeumSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function selectAnggeumSize(id) { appState.anggeumSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function selectBojagiDesign(id) { appState.bojagiDesignId = id; const d = BOJAGI_DESIGNS.find(x => x.id === id); if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function selectNumberDesign(id) { appState.numberDesignId = id; renderAll(); }
+    function handleCustomerRefPhotoChange(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      appState.customerRefPhotoName = f.name;
+      const r = new FileReader();
+      r.onload = e => {
+        appState.customerRefPhotoDataUrl = e.target.result || '';
+        renderRefPhotoUI();
+        renderCurrentSummary();
+        showToast('참고 디자인 사진이 첨부되었습니다.');
+      };
+      r.readAsDataURL(f);
+    }
+    function clearCustomerRefPhoto() {
+      appState.customerRefPhotoName = '';
+      appState.customerRefPhotoDataUrl = '';
+      const inp = document.getElementById('refPhotoInput');
+      if (inp) inp.value = '';
+      renderRefPhotoUI();
+      renderCurrentSummary();
+      showToast('첨부한 사진이 삭제되었습니다.');
+    }
+    function handleNumberDigitsInput(v) { appState.numberDigitsText = v; renderCurrentSummary(); }
+    function selectPieceItem(id) { appState.pieceItemId = id; appState.moneyCake = false; renderAll(); }
+    function selectSetItem(id) {
+      appState.setItemId = id;
+      appState.moneyCake = false;
+      appState.setBojagiWrap = false;
+      if (id === 'p9' && !['baek', 'honey'].includes(appState.flavor1)) appState.flavor1 = 'baek';
+      renderAll();
+    }
+    function selectPigItem(id) { appState.pigItemId = id; appState.moneyCake = false; appState.boxType = 'window'; renderAll(); }
+    function selectFlavor(t, id) { if (t === 1) appState.flavor1 = id; if (t === 2) appState.flavor2 = id; if (t === 3) appState.flavor3 = id; renderAll(); }
+    function selectBoxType(t) { appState.boxType = t; renderAll(); }
+    function selectSetBojagiWrap(enabled) { appState.setBojagiWrap = Boolean(enabled); renderAll(); }
+    function toggleMoneyCake() { if (!getActiveConfig().allowMoneyCake) return; appState.moneyCake = !appState.moneyCake; renderAll(); }
+    function selectMoneyBillsTier(t) { appState.moneyBillsTier = t; renderAll(); }
+    function handleTopperPhotoChange(input) { const f = input.files && input.files[0]; if (!f) return; appState.topperPhotoName = f.name; const r = new FileReader(); r.onload = e => { appState.topperPhotoDataUrl = e.target.result || ''; renderStep3(); renderCurrentSummary(); }; r.readAsDataURL(f); }
+    function clearTopperPhoto() { appState.topperPhotoName = ''; appState.topperPhotoDataUrl = ''; renderStep3(); renderCurrentSummary(); }
+    function adjustDigitCandle(d, delta) { appState.digitCandles[d] = Math.max(0, (appState.digitCandles[d] || 0) + delta); renderCandles(); renderCurrentSummary(); }
+    function adjustHeartCandle(delta) { appState.heartCandleQty = Math.max(0, appState.heartCandleQty + delta); renderCandles(); renderCurrentSummary(); }
+    function handleLetteringInput(v) { appState.lettering = v; renderCurrentSummary(); }
+    function handleItemRequestInput(v) { appState.itemRequest = v; renderCurrentSummary(); }
+    function selectDeliveryMethod(m) { appState.deliveryMethod = m; updateOrderSheetPreview(); }
+    function addCurrentToCart() { const res = calculateCurrentSelection(); appState.cart.push({ id: Date.now() + Math.random(), title: res.cfg.title, unitPrice: res.total, qty: 1, refPhotoName: appState.customerRefPhotoName || '' }); renderCart(); updateOrderSheetPreview(); showToast('장바구니에 담겼습니다.'); }
+    function changeCartQty(id, d) { const it = appState.cart.find(x => x.id === id); if (it) it.qty = Math.max(1, it.qty + d); renderCart(); updateOrderSheetPreview(); }
+    function removeCartItem(id) { appState.cart = appState.cart.filter(x => x.id !== id); renderCart(); updateOrderSheetPreview(); }
+    function clearCart() { appState.cart = []; renderCart(); updateOrderSheetPreview(); }
+    function copyOrderSheetAndGuide() {
+      const b = document.getElementById('orderSheetBox');
+      b.select();
+      document.execCommand('copy');
+      document.getElementById('copyGuidePhotoHint').classList.toggle('hidden', !appState.customerRefPhotoName);
+      document.getElementById('copyGuideModal').classList.remove('hidden');
+    }
+    function closeCopyGuideModal() { document.getElementById('copyGuideModal').classList.add('hidden'); }
+    function openGuideModal() { document.getElementById('guideModal').classList.remove('hidden'); }
+    function closeGuideModal() { document.getElementById('guideModal').classList.add('hidden'); }
+    function openIllustrationLightbox() {
+      const c = getActiveConfig();
+      document.getElementById('lightboxSvgContainer').innerHTML = renderPreviewGraphic(c);
+      document.getElementById('lightboxTitle').textContent = c.previewTitle;
+      document.getElementById('lightboxSub').textContent = c.previewNotice;
+      document.getElementById('lightboxOverlay').classList.remove('hidden');
+    }
+    function closeIllustrationLightbox() { document.getElementById('lightboxOverlay').classList.add('hidden'); }
+    function scrollToCartPanel() { document.getElementById('cartAndOrderPanel').scrollIntoView({ behavior: 'smooth' }); }
+    function showToast(m) { const t = document.getElementById('toastBanner'); document.getElementById('toastText').textContent = m; t.classList.remove('opacity-0'); setTimeout(() => t.classList.add('opacity-0'), 2000); }
+    function renderAll() { renderTabs(); renderStep1(); renderStep2(); renderStep3(); renderCandles(); renderCurrentSummary(); renderCart(); updateOrderSheetPreview(); }
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
 </body>
 </html>
