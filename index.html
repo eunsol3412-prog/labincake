@@ -238,6 +238,7 @@
   </div>
 
   <script>
+    const CACHE_VER = '20261222b';
     const MENU_PHOTO_DEFAULTS = {
       anggeum: {
         crescent: './anggeum-crescent.jpg.jpg',
@@ -329,6 +330,11 @@
         { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 150000, tierCount: 1 },
         { id: 't2_13', label: '2단 1호+3호', sizeNum: 3, price: 240000, tierCount: 2 },
         { id: 't2_24', label: '2단 2호+4호', sizeNum: 4, price: 260000, tierCount: 2 }
+      ]},
+      { id: 'money', name: '보자기반전케이크', sub: '용돈 반전 구조', desc: '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 토퍼 사진은 채팅창에 별도 첨부해 주세요.', notice: '2호 ~ 4호 제작 가능 (반전 +15,000원 자동 반영)', sizes: [
+        { id: '2ho', label: '2호(5-6인, 18cm)', sizeNum: 2, price: 100000, tierCount: 1 },
+        { id: '3ho', label: '3호(7-8인, 21cm)', sizeNum: 3, price: 120000, tierCount: 1 },
+        { id: '4ho', label: '4호(9-10인, 24cm)', sizeNum: 4, price: 140000, tierCount: 1 }
       ]}
     ];
     const NUMBER_DESIGNS = [
@@ -462,9 +468,9 @@
         const d = BOJAGI_DESIGNS.find(x => x.id === appState.bojagiDesignId) || BOJAGI_DESIGNS[0];
         const s = d.sizes.find(x => x.id === appState.bojagiSizeId) || d.sizes[0];
         const tierCount = s.tierCount || 1;
-        const isMoney = appState.moneyCake && tierCount < 2 && s.sizeNum >= 2;
+        const isMoney = d.id === 'money' || (appState.moneyCake && tierCount < 2 && s.sizeNum >= 2);
         const isTier2 = tierCount >= 2;
-        const previewTitle = isMoney ? '보자기 반전케이크' : isTier2 ? '보자기 2단 케이크' : d.name;
+        const previewTitle = isMoney ? '보자기반전케이크' : isTier2 ? '보자기 2단 케이크' : d.name;
         const previewDesc = isMoney
           ? '토퍼를 빼면 용돈이 올라오는 반전(용돈) 보자기케이크입니다. 토퍼 사진은 채팅창에 별도 첨부해 주세요.'
           : isTier2
@@ -556,7 +562,7 @@
       if (appState.category === 'anggeum') return MENU_PHOTO_DEFAULTS.anggeum[appState.anggeumDesignId] || '';
       if (appState.category === 'bojagi') {
         const cfg = getActiveConfig();
-        if (cfg.allowMoneyCake && appState.moneyCake) {
+        if (appState.bojagiDesignId === 'money' || (cfg.allowMoneyCake && appState.moneyCake)) {
           return MENU_PHOTO_DEFAULTS.bojagi.money || MENU_PHOTO_DEFAULTS.bojagi[appState.bojagiDesignId] || '';
         }
         if (cfg.tierCount >= 2) {
@@ -573,7 +579,8 @@
     function renderPreviewGraphic(cfg) {
       const photo = getCurrentMenuPhoto();
       if (photo) {
-        return `<img src="${photo}" alt="${cfg.previewTitle} 사진" class="w-full h-full object-cover rounded-xl" />`;
+        const src = `${photo}?v=${CACHE_VER}`;
+        return `<img src="${src}" alt="${cfg.previewTitle} 사진" class="w-full h-full object-cover rounded-xl" onerror="this.outerHTML='<div class=\\'w-full h-full flex flex-col items-center justify-center text-[10px] font-bold text-[#6B5744] text-center px-1\\'>사진 확인 필요<br><span class=\\'font-normal text-[#7A6E65] break-all\\'>${photo.replace('./','')}</span></div>'" />`;
       }
       return `<div class="w-24 h-24 rounded-full bg-[#F4F0E8] border border-[#C7B8A3] flex items-center justify-center text-xs font-bold text-[#6B5744] text-center px-2">${cfg.previewTitle}</div>`;
     }
@@ -771,10 +778,14 @@
       const d = BOJAGI_DESIGNS.find(x => x.id === id);
       if (d && !d.sizes.some(s => s.id === appState.bojagiSizeId)) appState.bojagiSizeId = d.sizes[0].id;
       if (id === 'flower') appState.bojagiFlowerAdd = true;
-      if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false;
+      if (id === 'money') {
+        appState.moneyCake = true;
+      } else if (!getActiveConfig().allowMoneyCake) {
+        appState.moneyCake = false;
+      }
       renderAll();
     }
-    function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake) appState.moneyCake = false; renderAll(); }
+    function selectBojagiSize(id) { appState.bojagiSizeId = id; if (!getActiveConfig().allowMoneyCake && appState.bojagiDesignId !== 'money') appState.moneyCake = false; renderAll(); }
     function toggleBojagiFlowerAdd() { appState.bojagiFlowerAdd = !appState.bojagiFlowerAdd; renderAll(); }
     function selectNumberDesign(id) { appState.numberDesignId = id; renderAll(); }
     function handleNumberDigitsInput(v) { appState.numberDigitsText = v; renderCurrentSummary(); }
@@ -790,7 +801,7 @@
     function selectFlavor(t, id) { if (t === 1) appState.flavor1 = id; if (t === 2) appState.flavor2 = id; if (t === 3) appState.flavor3 = id; renderAll(); }
     function selectBoxType(t) { appState.boxType = t; renderAll(); }
     function selectSetBojagiWrap(enabled) { appState.setBojagiWrap = Boolean(enabled); renderAll(); }
-    function toggleMoneyCake() { if (!getActiveConfig().allowMoneyCake) return; appState.moneyCake = !appState.moneyCake; renderAll(); }
+    function toggleMoneyCake() { if (!getActiveConfig().allowMoneyCake && appState.bojagiDesignId !== 'money') return; appState.moneyCake = !appState.moneyCake; renderAll(); }
     function selectMoneyBillsTier(t) { appState.moneyBillsTier = t; renderAll(); }
     function adjustDigitCandle(d, delta) { appState.digitCandles[d] = Math.max(0, (appState.digitCandles[d] || 0) + delta); renderCandles(); renderCurrentSummary(); }
     function adjustHeartCandle(delta) { appState.heartCandleQty = Math.max(0, appState.heartCandleQty + delta); renderCandles(); renderCurrentSummary(); }
